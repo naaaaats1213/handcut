@@ -70,7 +70,7 @@ button{cursor:pointer}
 .themes button.on{background:var(--accent);color:#111;border-color:var(--accent);font-weight:700}
 </style>
 <header class="top">
-  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="2" width="13" height="17" rx="2.5" fill="var(--accent)"/><path d="M14.5 7.5c-1.8 1.6-3 2.7-3 4a1.6 1.6 0 0 0 3 .8 1.6 1.6 0 0 0 3-.8c0-1.3-1.2-2.4-3-4z" fill="#111"/></svg>HandCut<button class="hbtn" id="guideBtn" aria-label="使い方"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/></svg>使い方</button><small id="verTag" style="margin-left:8px">v1.4</small></div>
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="2" width="13" height="17" rx="2.5" fill="var(--accent)"/><path d="M14.5 7.5c-1.8 1.6-3 2.7-3 4a1.6 1.6 0 0 0 3 .8 1.6 1.6 0 0 0 3-.8c0-1.3-1.2-2.4-3-4z" fill="#111"/></svg>HandCut<button class="hbtn" id="guideBtn" aria-label="使い方"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/></svg>使い方</button><small id="verTag" style="margin-left:8px">v1.5</small></div>
   <div class="themes" id="themeBar" style="display:none"></div>
 </header>
 
@@ -191,6 +191,11 @@ input.t,select.t,textarea.t{width:100%;background:var(--bg);border:1px solid var
 .tl{position:relative;height:34px;background:var(--bg);border:1px solid var(--line);border-radius:8px;margin-top:10px}
 .tl b{position:absolute;top:5px;width:4px;height:22px;border-radius:2px;background:var(--accent);transform:translateX(-2px)}
 .tl b.s{background:#5ab0ff}.tl b.v{background:#ff2fa8}.tl b.r{background:var(--danger)}
+.tl .gap{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(216,180,90,.35) 0 6px,rgba(216,180,90,.12) 6px 12px);border-left:1px solid #d8b45a;border-right:1px solid #d8b45a}
+.gp{display:grid;grid-template-columns:auto minmax(0,1fr) 130px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:13px}.gp:first-child{border-top:0}.gp .tm{font-variant-numeric:tabular-nums;color:var(--sub)}.gp select{padding:6px;font-size:13px}
+.vr{display:grid;grid-template-columns:minmax(0,1fr) 72px 40px 40px 40px;gap:6px;align-items:center;padding:5px 0;border-top:1px solid var(--line);font-size:13px}.vr:first-child{border-top:0}
+.vst{font-size:11px;font-weight:700;text-align:center;border-radius:999px;padding:3px 0;background:#2a2a40;color:var(--sub)}.vst.vrec{background:#ff2fa8;color:#fff}.vst.pack{background:#21e6ff;color:#05040c}
+.pl.recb{color:#ff3b5c}.pl.recb.on{background:#ff3b5c;color:#fff;animation:bl 1s infinite}.pl:disabled{opacity:.3}
 .tl .ph{position:absolute;top:0;bottom:0;width:2px;background:#fff}
 .ev{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
 .ev:first-child{border-top:0}
@@ -210,13 +215,22 @@ input.t,select.t,textarea.t{width:100%;background:var(--bg);border:1px solid var
       <span id="eTime" style="font-variant-numeric:tabular-nums;font-size:13px;color:var(--sub);white-space:nowrap">0.0 / 0.0秒</span>
     </div>
     <div class="tl" id="tl"></div>
-    <p class="hint">タイムライン：黄＝アクション、青＝カード、赤＝結果、ピンク＝視点。表示タイミングは下の一覧で0.5秒ずつ調整できます。</p>
+    <p class="hint">タイムライン：黄＝アクション、青＝カード、赤＝結果、ピンク＝視点、斜線＝短縮される長考。表示タイミングは下の一覧で0.5秒ずつ調整できます。</p>
     <div class="card"><h3>視点の追加（再生位置から切り替え）</h3>
       <div class="row"><select class="t" id="addView" style="flex:1"><option value="full">全体</option><option value="hand">自分のハンド</option><option value="board">テーブル中央</option><option value="chips">自分のチップ</option><option value="opp">相手側</option><option value="reveal">ハンド公開（約3秒アップして戻る）</option></select><button class="btn pri" id="addViewBtn">追加</button></div></div>
     <div class="card"><h3>表示タイミングの調整</h3><div id="evList"></div></div>
     <div class="card"><h3>カードの入力（撮影中に入れなかった分はここで）</h3><div id="cardRows"></div>
       <p class="hint">相手のハンドはショーダウンで分かった人だけ入力してください。勝率表示と答え合わせに使います。</p></div>
     <div class="card"><h3>画角</h3><div class="seg fitSeg"><button data-fit="cover">画面いっぱい</button><button data-fit="contain">全体を入れる</button></div></div>
+    <div class="card"><h3>長考の短縮</h3>
+      <div class="row" style="flex-wrap:nowrap"><span style="font-size:13px;color:var(--sub);white-space:nowrap">アクションが</span><select class="t" id="thTh" style="width:auto"><option value="5">5秒</option><option value="8">8秒</option><option value="10">10秒</option><option value="15">15秒</option><option value="20">20秒</option><option value="30">30秒</option></select><span style="font-size:13px;color:var(--sub)">以上ない区間を</span></div>
+      <div class="seg" id="thMode" style="margin-top:8px"><button data-m="ff">早送り</button><button data-m="cut">カット</button><button data-m="keep">そのまま</button></div>
+      <div id="gapList" style="margin-top:8px"></div></div>
+    <div class="card"><h3>アクションのコール（声）</h3>
+      <div class="seg" id="vSeg"><button data-g="male">男性</button><button data-g="female">女性</button><button data-g="none">なし</button></div>
+      <div class="row" style="margin-top:8px;flex-wrap:nowrap"><span style="font-size:13px;color:var(--sub);white-space:nowrap">音量</span><input type="range" id="vVol" min="0" max="1.5" step="0.05" style="flex:1;accent-color:var(--accent)"></div>
+      <div id="vRows" style="margin-top:6px"></div>
+      <p class="hint">アクションの瞬間に「Check」「Raise」「All in!」などの声が入ります。赤い丸で自分の声を録音して差し替えられます（男性・女性それぞれ）。撮影中の実際の声は動画に入りません。</p></div>
     <div class="card"><h3>効果音（アクションの瞬間に自動で入ります）</h3>
       <div class="row" style="flex-wrap:nowrap"><div class="seg" id="sfxOnSeg" style="flex:1"><button data-on="1">入れる</button><button data-on="0">入れない</button></div></div>
       <div class="row" style="margin-top:8px;flex-wrap:nowrap"><span style="font-size:13px;color:var(--sub);white-space:nowrap">音量</span><input type="range" id="sfxVol" min="0" max="1" step="0.05" style="flex:1;accent-color:var(--accent)"></div>
@@ -444,11 +458,13 @@ function camAt(evs,t){const vs=[];for(const e of evs){if(e.type==='view')vs.push
  vs.sort((a,b)=>a.t-b.t);let prev=VIEWS.full,cur=VIEWS.full,ts=-9;for(const x of vs){if(x.t>t)break;prev=cur;cur=VIEWS[x.v]||VIEWS.full;ts=x.t}
  const k=ease((t-ts)/.45),L=(a,b)=>a+(b-a)*k;return{x:L(prev.x,cur.x),y:L(prev.y,cur.y),z:L(prev.z,cur.z)}}
 function drawBg(c,t,now,video,cam){
+ if(video&&video.readyState<2&&video._lf){c.drawImage(video._lf,0,0,W,H);return}
  if(video&&video.readyState>=2){const vw=video.videoWidth,vh=video.videoHeight,cont=fitMode==='contain'&&Math.abs(vw/vh-W/H)>.02,s=cont?Math.min(W/vw,H/vh):Math.max(W/vw,H/vh);
   if(cont){const s0=Math.max(W/vw,H/vh);c.globalAlpha=.5;c.drawImage(video,(W-vw*s0)/2,(H-vh*s0)/2,vw*s0,vh*s0);c.globalAlpha=1;c.fillStyle='rgba(7,6,16,.62)';c.fillRect(0,0,W,H)}
   c.save();
   if(cam&&cam.z>1.001){const hx=W/2/cam.z,hy=H/2/cam.z;c.translate(W/2,H/2);c.scale(cam.z,cam.z);c.translate(-Math.min(Math.max(cam.x,hx),W-hx),-Math.min(Math.max(cam.y,hy),H-hy))}
-  c.drawImage(video,(W-vw*s)/2,(H-vh*s)/2,vw*s,vh*s);c.restore();c.fillStyle='rgba(0,0,0,.15)';c.fillRect(0,0,W,H);return}
+  c.drawImage(video,(W-vw*s)/2,(H-vh*s)/2,vw*s,vh*s);c.restore();c.fillStyle='rgba(0,0,0,.15)';c.fillRect(0,0,W,H);
+  try{const lf=video._lf||(video._lf=Object.assign(document.createElement('canvas'),{width:W,height:H}));lf.getContext('2d').drawImage(c.canvas,0,0,W,H)}catch(e){}return}
  const g=c.createRadialGradient(W/2+Math.sin(now/2.3)*40,H*.45,40,W/2,H/2,H*.75);g.addColorStop(0,t.felt[0]);g.addColorStop(1,t.felt[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
  // テーブルの縁と手元のチップ
  c.strokeStyle='rgba(255,255,255,.08)';c.lineWidth=14;c.beginPath();c.ellipse(W/2,H*.5,W*.62,H*.42,0,0,7);c.stroke();
@@ -596,12 +612,12 @@ function setRecBtn(){$('#recBtn').innerHTML=recording?'<svg width="18" height="1
 function camReady(note){$('#camBtn').style.display='none';$('#recBtn').style.display='';$('#bgNote').textContent=note;setRecBtn()}
 async function startCam(devId,auto=true){try{if(camStream)camStream.getTracks().forEach(t=>t.stop());
   const vc={width:{ideal:1080},height:{ideal:1920},frameRate:{ideal:30}};if(devId)vc.deviceId={exact:devId};else vc.facingMode=facing;
-  camStream=await navigator.mediaDevices.getUserMedia({video:vc,audio:true});
+  camStream=await navigator.mediaDevices.getUserMedia({video:vc,audio:false});
   bgVideo=document.createElement('video');bgVideo.playsInline=true;bgVideo.muted=true;bgVideo.setAttribute('playsinline','');bgVideo.srcObject=camStream;await bgVideo.play();fileMode=false;
   camReady('カメラの準備ができました。テーブル全体と手元が入る位置にiPhoneを固定して「撮影を開始」を押してください。');
   const ls=await listLenses();if(auto&&!devId){let want=null;try{want=localStorage.getItem('hc_lens')}catch(e){}const hit=ls.find(l=>l.label===want);if(hit&&hit.id!==curDev())return startCam(hit.id,false)}
   setupZoom()}
- catch(e){$('#bgNote').textContent='カメラを起動できませんでした（'+(e.name||e)+'）。iPhoneの「設定」→「Safari」→「カメラ」「マイク」を「許可」にしてから、もう一度押してください。'}}
+ catch(e){$('#bgNote').textContent='カメラを起動できませんでした（'+(e.name||e)+'）。iPhoneの「設定」→「Safari」→「カメラ」を「許可」にしてから、もう一度押してください。'}}
 $('#camBtn').onclick=()=>startCam();
 $('#flipBtn').onclick=()=>{facing=facing==='environment'?'user':'environment';startCam(null,false)};
 let lenses=[];
@@ -725,26 +741,27 @@ const SAMPLE=[[2,'act','hero','raise',600],[3.3,'act','villain','call'],[5,'stre
 const toEv=s=>s[1]==='reveal'?{t:s[0],type:'reveal'}:s[1]==='view'?{t:s[0],type:'view',view:s[2]}:s[1]==='street'?{t:s[0],type:'street',st:s[2],cards:s[3]}:s[1]==='res'?{t:s[0],type:'res',win:s[2]}:{t:s[0],type:'act',who:s[2],act:s[3],amount:s[4]||0};
 /* ---------- 編集 ---------- */
 const ecv=$('#ecv'),ecx=ecv.getContext('2d');let eVideo=null,eReady=false,ePlaying=false,eStart=0,eT=0;
-function prepEdit(){eReady=true;renderCards();$('#takeInfo').textContent=`撮影 ${duration.toFixed(1)}秒・相手${(setup.opps||[]).length}人`;$('#editEmpty').style.display='none';$('#editBody').style.display='block';$('#hook2').value=setup.hook;
+function prepEdit(){eReady=true;setTimeout(()=>{renderThink();renderVoice()},0);renderCards();$('#takeInfo').textContent=`撮影 ${duration.toFixed(1)}秒・相手${(setup.opps||[]).length}人`;$('#editEmpty').style.display='none';$('#editBody').style.display='block';$('#hook2').value=setup.hook;
  if(eVideo){URL.revokeObjectURL(eVideo.src);eVideo=null}
- if(rawBlob){eVideo=document.createElement('video');eVideo.src=URL.createObjectURL(rawBlob);eVideo.muted=false;eVideo.playsInline=true;eVideo.preload='auto'}
+ if(rawBlob){eVideo=document.createElement('video');eVideo.src=URL.createObjectURL(rawBlob);eVideo.muted=true;eVideo.playsInline=true;eVideo.preload='auto'}
  $('#scrub').max=duration.toFixed(1);eT=0;renderEv()}
 function curT(){if(ePlaying){eT=eVideo?eVideo.currentTime:(performance.now()-eStart)/1000;if(eT>=duration){ePlaying=false;eT=duration;$('#playBtn').textContent='再生';if(eVideo)eVideo.pause()}}return eT}
 let lastEt=0;
 function drawEdit(){const t=curT(),now=performance.now()/1000;
- if(ePlaying&&sfx.on&&t>lastEt&&t-lastEt<.5)for(const c of srcCues(events))if(c.t>lastEt&&c.t<=t)playSfx(c.id);lastEt=t;
+ if(ePlaying&&t>lastEt&&t-lastEt<.5)for(const c of srcCues(events))if(c.t>lastEt&&c.t<=t)playSfx(c.id);lastEt=t;
  drawBg(ecx,theme,now,eVideo&&eVideo.readyState>=2?eVideo:null,camAt(events,t));
  overlay(ecx,theme,stateAt(events,t),t,setup.hook&&t<4.5?setup.hook:'',{real:!!(eVideo&&eVideo.readyState>=2)});
+ {const g=findGaps(events,duration).find(g=>g.mode!=='keep'&&t>=g.s0&&t<=g.s1);if(g){ecx.fillStyle='rgba(216,180,90,.18)';ecx.fillRect(0,0,W,H);drawGapTag(ecx,g,1);txt(ecx,'この区間は書き出し時に短縮されます',W/2,160,18,'#fff','center',800,theme.font,8)}}
  $('#scrub').value=t;$('#eTime').textContent=t.toFixed(1)+' / '+duration.toFixed(1)+'秒';
  const ph=$('#tl .ph');if(ph)ph.style.left=(t/Math.max(duration,.1)*100)+'%'}
-$('#playBtn').onclick=()=>{getActx();if(ePlaying){ePlaying=false;if(eVideo)eVideo.pause();$('#playBtn').textContent='再生';return}
+$('#playBtn').onclick=()=>{getActx();preloadVoice();if(ePlaying){ePlaying=false;if(eVideo)eVideo.pause();$('#playBtn').textContent='再生';return}
  if(eT>=duration-.05)eT=0;ePlaying=true;$('#playBtn').textContent='一時停止';if(eVideo){eVideo.currentTime=eT;eVideo.play().catch(()=>{})}else eStart=performance.now()-eT*1000};
 $('#scrub').oninput=e=>{eT=+e.target.value;if(eVideo)eVideo.currentTime=eT;if(ePlaying&&!eVideo)eStart=performance.now()-eT*1000};
 function evLabel(e){if(e.type==='reveal')return'自分のハンド公開（自動でアップ）';if(e.type==='view')return'視点：'+(VIEWS[e.view]||VIEWS.full).nm;if(e.type==='street')return STN[e.st]+'　'+e.cards.map(c=>known(c)?rkTxt(c[0])+({s:'♤',h:'♡',d:'♢',c:'♧'})[c[1]]:'?').join(' ');
  if(e.type==='res')return e.win?'結果：勝ち':'結果：負け';return(normWho(e.who)==='hero'?'自分':nameOf(e.who))+'　'+ACT[e.act]+(e.amount?'　'+fmt(e.amount):'')}
 function renderEv(){const s=[...events].sort((a,b)=>a.t-b.t);
  $('#evList').innerHTML=s.length?s.map(e=>`<div class="ev"><span class="tm">${e.t.toFixed(1)}秒</span><span>${evLabel(e)}${SCN_OF(e)||e.type==='view'?`<br><select data-sx="${events.indexOf(e)}">${['auto','none',...SFX_LIB.map(x=>x[0])].map(id=>`<option value="${id}" ${(e.sfx||'auto')===id?'selected':''}>${id==='auto'?'効果音：自動（'+((SFX_LIB.find(x=>x[0]===(SCN_OF(e)?sfx.map[SCN_OF(e)]:''))||['','なし'])[1])+'）':id==='none'?'効果音：なし':'効果音：'+SFX_LIB.find(x=>x[0]===id)[1]}</option>`).join('')}</select>`:''}</span><span class="ops"><button data-i="${events.indexOf(e)}" data-d="-0.5">-0.5</button><button data-i="${events.indexOf(e)}" data-d="0.5">+0.5</button><button data-i="${events.indexOf(e)}" data-d="x">削除</button></span></div>`).join(''):'<p class="hint">入力されたアクションはありません。</p>';
- $('#tl').innerHTML=s.map(e=>`<b class="${e.type==='street'?'s':e.type==='res'?'r':e.type==='view'||e.type==='reveal'?'v':''}" style="left:${e.t/Math.max(duration,.1)*100}%"></b>`).join('')+'<i class="ph"></i>'}
+ $('#tl').innerHTML=findGaps(events,duration).filter(g=>g.mode!=='keep').map(g=>`<em class="gap" style="left:${g.s0/Math.max(duration,.1)*100}%;width:${(g.s1-g.s0)/Math.max(duration,.1)*100}%"></em>`).join('')+s.map(e=>`<b class="${e.type==='street'?'s':e.type==='res'?'r':e.type==='view'||e.type==='reveal'?'v':''}" style="left:${e.t/Math.max(duration,.1)*100}%"></b>`).join('')+'<i class="ph"></i>'}
 $('#evList').onchange=e=>{const i=e.target.dataset.sx;if(i==null)return;const ev=events[+i];ev.sfx=e.target.value==='auto'?undefined:e.target.value;playSfx(sfxOf(ev));saveTake()};
 $('#evList').onclick=e=>{if(e.target.tagName==='SELECT')return;const b=e.target.closest('button');if(!b)return;const ev=events[+b.dataset.i];
  if(b.dataset.d==='x')events.splice(+b.dataset.i,1);else{ev.t=Math.min(duration,Math.max(0,ev.t+ +b.dataset.d));eT=ev.t;if(eVideo)eVideo.currentTime=eT}renderEv()};
@@ -836,7 +853,7 @@ const FMTS=[
  {id:'split',nm:'リアクション分割型',aim:'上に自分の表情、下に盤面。感情が伝わりシェアされやすい',
   segs:k=>{const a=Math.max(0,k.tF-1);return[S(k.D-a+1.2,a,1,{split:1,shake:1,hook:1})]}}
 ];
-function buildF(f,evs,dur){const k=keyT(evs,dur),sg=f.segs(k);return{f,k,sg,evs,dur:sg.reduce((a,b)=>a+b.d,0)}}
+function buildF(f,evs,dur){const Wp=buildWarp(evs,dur),ev2=evs.map(e=>Object.assign({},e,{t:wT(Wp,e.t)})),k=keyT(ev2,Wp.total),sg=f.segs(k);return{f,k,sg,evs:ev2,src:evs,W:Wp,dur:sg.reduce((a,b)=>a+b.d,0)}}
 function mapF(b,tau){let acc=0;for(const g of b.sg){if(tau<acc+g.d||g===b.sg[b.sg.length-1]){const l=Math.min(tau-acc,g.d);return{t:g.t0+g.rate*l,fx:g.fx,local:l,seg:g}}acc+=g.d}}
 function splitBg(c,t,video){
  if(video&&video.readyState>=2){const vw=video.videoWidth,vh=video.videoHeight,s=Math.max(W/vw,(H/2)/vh);c.save();c.beginPath();c.rect(0,0,W,H/2);c.clip();c.drawImage(video,(W-vw*s)/2,(H/2-vh*s)/2,vw*s,vh*s);c.restore()}
@@ -866,6 +883,7 @@ function renderF(c,b,tau,video){const m=mapF(b,tau),fx=m.fx,t=Math.min(Math.max(
  if(fx.vshow||(fx.reveal&&st.res))drawVillain(c,st,fx.eq);
  if(fx.title&&m.local<2.4){const ty=real?580:170;c.fillStyle='rgba(5,4,12,.6)';c.fillRect(0,ty,W,140);neonText(c,fx.title,ty+40,38)}
  if(fx.title2&&m.local<2.2)neonText(c,fx.title2,real?600:200,36);
+ {const gp=pV(b.W,m.t);if(gp.gap&&m.seg.rate>0)drawGapTag(c,gp.gap,(m.t-gp.v0)/Math.max(.01,gp.v1-gp.v0))}
  if(fx.rewind){const p=m.local/m.seg.d;c.fillStyle='rgba(33,230,255,.08)';for(let y=(p*400)%24;y<H;y+=24)c.fillRect(0,y,W,8);
   c.fillStyle='#fff';c.shadowColor='#21e6ff';c.shadowBlur=18;[0,1].forEach(i=>{c.beginPath();c.moveTo(W/2-10+i*-44,H*.47);c.lineTo(W/2+26+i*-44,H*.47-30);c.lineTo(W/2+26+i*-44,H*.47+30);c.closePath();c.fill()});c.shadowBlur=0;
   txt(c,'巻き戻し',W/2,H*.47+64,30,'#fff','center',800)}
@@ -899,27 +917,27 @@ $('#vwClose').onclick=()=>{$('#viewer').classList.remove('on');vwId=null;if(vwV)
 $('#vwSel').onclick=()=>toggleSel(vwId);
 $('#toExport').onclick=()=>{if(!eReady){toast('先に撮影してください');return}go('edit');setTimeout(()=>$('#expBtn').scrollIntoView({block:'center'}),50)};
 function drawPreviews(){const now=performance.now();
- if(curScreen==='cmp')$$('#cmpGrid .it').forEach(el=>{const id=el.dataset.f;if(!vis.has(id))return;const b=builds[id];if(!b)return;const c=el.querySelector('canvas').getContext('2d'),tau=((now-pvStart)/1000)%b.dur;let v=null;if(rawBlob&&b.evs===events){v=pvV[id]||(pvV[id]=mkV());syncV(v,mapF(b,tau))}c.setTransform(.5,0,0,.5,0,0);renderF(c,b,tau,v);c.setTransform(1,0,0,1,0,0)});
- if(vwId&&builds[vwId]){const b=builds[vwId],tau=((now-vwStart)/1000)%b.dur;let v=null;if(rawBlob&&b.evs===events){v=vwV||(vwV=mkV());syncV(v,mapF(b,tau))}renderF($('#vwCv').getContext('2d'),b,tau,v)}}
+ if(curScreen==='cmp')$$('#cmpGrid .it').forEach(el=>{const id=el.dataset.f;if(!vis.has(id))return;const b=builds[id];if(!b)return;const c=el.querySelector('canvas').getContext('2d'),tau=((now-pvStart)/1000)%b.dur;let v=null;if(rawBlob&&b.src===events){v=pvV[id]||(pvV[id]=mkV());syncB(v,b,tau)}c.setTransform(.5,0,0,.5,0,0);renderF(c,b,tau,v);c.setTransform(1,0,0,1,0,0)});
+ if(vwId&&builds[vwId]){const b=builds[vwId],tau=((now-vwStart)/1000)%b.dur;let v=null;if(rawBlob&&b.src===events){v=vwV||(vwV=mkV());syncB(v,b,tau)}renderF($('#vwCv').getContext('2d'),b,tau,v)}}
 const pvV={};let vwV=null;
 function mkV(){const v=document.createElement('video');v.src=rawURL();v.muted=true;v.playsInline=true;v.preload='auto';return v}
 let _ru=null,_rb=null;function rawURL(){if(_rb!==rawBlob){_rb=rawBlob;_ru=URL.createObjectURL(rawBlob)}return _ru}
-function syncV(v,m){const tt=Math.max(0,m.t),r=m.seg.rate;if(r<=0||r>2){if(!v.paused)v.pause();if(Math.abs(v.currentTime-tt)>.08&&!v.seeking)v.currentTime=tt}else{if(v.playbackRate!==r)v.playbackRate=r;if(Math.abs(v.currentTime-tt)>.35&&!v.seeking)v.currentTime=tt;if(v.paused)v.play().catch(()=>{})}}
+function syncV(v,m){const tt=Math.max(0,m.t),r=m.seg.rate;if(r<=0){if(!v.paused)v.pause();if(Math.abs(v.currentTime-tt)>.08&&!v.seeking)v.currentTime=tt}else{const pr=Math.min(r,16);if(Math.abs(v.playbackRate-pr)>.01)v.playbackRate=pr;if(Math.abs(v.currentTime-tt)>Math.max(.35,r*.12)&&!v.seeking)v.currentTime=tt;if(v.paused)v.play().catch(()=>{})}}
 
 /* 書き出し：選んだタイプごとに1本ずつ合成（音声つき） */
 let quality=1080;
 $('#qSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;quality=+b.dataset.q;$$('#qSeg button').forEach(x=>x.classList.toggle('on',x===b))};
 function exportOne(b){return new Promise(res=>{const m=recMime(),xc=$('#xcv');xc.width=quality===720?720:1080;xc.height=quality===720?1280:1920;const sc=xc.width/W,c=xc.getContext('2d');
  const vs=xc.captureStream(30);let v=null,src=null,dst=null;try{dst=actx.createMediaStreamDestination();dst.stream.getAudioTracks().forEach(t=>vs.addTrack(t))}catch(e){dst=null}
- if(rawBlob&&b.evs===events){v=mkV();v.muted=false;try{src=actx.createMediaElementSource(v);src.connect(dst)}catch(e){v.muted=true}}
+ if(rawBlob&&b.src===events){v=mkV();v.muted=true}
  const cues=dst?cuesFor(b):[];let ci=0;
  let rec;try{rec=new MediaRecorder(vs,m?{mimeType:m,videoBitsPerSecond:quality===720?5e6:10e6,audioBitsPerSecond:128000}:undefined)}catch(e){rec=new MediaRecorder(vs)}
  const ch=[];rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
- rec.onstop=()=>{try{if(src)src.disconnect()}catch(e){}if(v){v.pause();v.removeAttribute('src');v.load()}res(new Blob(ch,{type:(rec.mimeType||'video/mp4').split(';')[0]}))};
+ rec.onstop=()=>{if(v){v.pause();v.removeAttribute('src');v.load()}res(new Blob(ch,{type:(rec.mimeType||'video/mp4').split(';')[0]}))};
  const go2=()=>{const st=performance.now();rec.start(1000);
   const step=()=>{const tau=(performance.now()-st)/1000;if(tau>=b.dur){rec.stop();return}
    while(ci<cues.length&&cues[ci].tau<=tau){playSfx(cues[ci].id,dst);ci++}
-   if(v)syncV(v,mapF(b,tau));c.setTransform(sc,0,0,sc,0,0);renderF(c,b,tau,v);c.setTransform(1,0,0,1,0,0);
+   if(v)syncB(v,b,tau);c.setTransform(sc,0,0,sc,0,0);renderF(c,b,tau,v);c.setTransform(1,0,0,1,0,0);
    $('#expProg').textContent=`書き出し中：${b.f.nm}（${Math.round(tau/b.dur*100)}%）`;requestAnimationFrame(step)};step()};
  if(v){v.addEventListener('canplay',go2,{once:true});v.load()}else go2()})}
 const pad=n=>String(n).padStart(2,'0');
@@ -927,7 +945,7 @@ function stamp(){const d=new Date();return d.getFullYear()+pad(d.getMonth()+1)+p
 function saveFile(file){if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).catch(()=>{})}
  else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove();toast('ダウンロードしました')}}
 $('#expBtn').onclick=async()=>{if(recMime()===null||!$('#xcv').captureStream){$('#expProg').textContent='このブラウザは動画の書き出しに対応していません。iPhoneのSafariで開いてください。';return}
- getActx();try{await actx.resume()}catch(e){}
+ getActx();try{await actx.resume()}catch(e){}try{await preloadVoice()}catch(e){}
  const ids=selF.length?selF:['full'];const btn=$('#expBtn');btn.disabled=true;ePlaying=false;if(eVideo)eVideo.pause();$('#expOut').innerHTML='';saveTake();await wakeOn();const sp=stamp();
  for(const[i,id]of ids.entries()){const b=buildF(FMTS.find(f=>f.id===id),events,duration);const blob=await exportOne(b);
   const ext=blob.type.includes('webm')?'webm':'mp4',file=new File([blob],`HandCut_${sp}_${i+1}_${id}.${ext}`,{type:blob.type||'video/mp4'});
@@ -939,7 +957,7 @@ function renderExpTypes(){const el=$('#expTypes');if(!el)return;el.innerHTML=FMT
 $('#expTypes').onchange=e=>{const id=e.target.dataset.et;if(!id)return;toggleSel(id)};
 
 /* 撮影データを端末内に保存（再読み込みしても消えない） */
-const DB={open(){return new Promise((res,rej)=>{const r=indexedDB.open('handcut',1);r.onupgradeneeded=()=>r.result.createObjectStore('takes');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
+const DB={open(){return new Promise((res,rej)=>{const r=indexedDB.open('handcut',2);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('takes'))d.createObjectStore('takes');if(!d.objectStoreNames.contains('voice'))d.createObjectStore('voice')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
  async put(v){const d=await this.open();return new Promise(res=>{const tx=d.transaction('takes','readwrite');tx.objectStore('takes').put(v,'last');tx.oncomplete=()=>res(true);tx.onerror=()=>res(false)})},
  async get(){const d=await this.open();return new Promise(res=>{const q=d.transaction('takes').objectStore('takes').get('last');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)})}};
 DB.del=async function(){const d=await this.open();return new Promise(res=>{const tx=d.transaction('takes','readwrite');tx.objectStore('takes').delete('last');tx.oncomplete=()=>res(true);tx.onerror=()=>res(false)})};
@@ -948,6 +966,9 @@ $('#ngOk').onclick=async()=>{$('#ngModal').classList.remove('on');ePlaying=false
  Object.values(pvV).forEach(v=>{v.pause()});for(const k in pvV)delete pvV[k];rawBlob=null;events=[];duration=0;eReady=false;setup.hole=[];setup.oh={};
  $('#editBody').style.display='none';$('#editEmpty').style.display='block';$('#expOut').innerHTML='';$('#expProg').textContent='';$('#resumeBar').style.display='none';
  $$('.dkb.done').forEach(b=>b.classList.remove('done'));try{await DB.del()}catch(e){}go('rec');toast('撮影をNGとして削除しました')};
+DB.vget=async function(k){const d=await this.open();return new Promise(res=>{const q=d.transaction('voice').objectStore('voice').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)})};
+DB.vput=async function(k,v){const d=await this.open();return new Promise(res=>{const tx=d.transaction('voice','readwrite');tx.objectStore('voice').put(v,k);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false)})};
+DB.vdel=async function(k){const d=await this.open();return new Promise(res=>{const tx=d.transaction('voice','readwrite');tx.objectStore('voice').delete(k);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false)})};
 function saveTake(){if(!rawBlob)return;DB.put({raw:rawBlob,events,setup,duration,date:Date.now()}).catch(()=>{})}
 DB.get().then(v=>{if(!v||!v.raw)return;const d=new Date(v.date);$('#resumeTxt').textContent=`前回の撮影（${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}・${Math.round(v.duration)}秒）`;$('#resumeBar').style.display='block';
  $('#resumeBtn').onclick=()=>{rawBlob=v.raw;events=v.events||[];setup=Object.assign(setup,v.setup||{});if(setup.vhole&&setup.vhole.length&&!setup.oh)setup.oh={v1:setup.vhole};if(!setup.opps)setup.opps=[{id:'v1',name:setup.vname||'相手1'}];setup.oh=setup.oh||{};if(setup.fit){fitMode=setup.fit;renderFit()}duration=v.duration||0;renderHole();prepEdit();go('edit');$('#resumeBar').style.display='none'}}).catch(()=>{});
@@ -995,18 +1016,19 @@ function synth(id,sr){const L=s=>new Float32Array(Math.ceil(s*sr)),N=()=>Math.ra
  default:o=L(.01)}
  let m=0;for(const v of o)m=Math.max(m,Math.abs(v));if(m>0)for(let i=0;i<o.length;i++)o[i]*=.9/m;return o}
 function sfxBuf(id){const c=getActx();if(!c)return null;if(!sfxCache[id]){const d=synth(id,c.sampleRate),b=c.createBuffer(1,d.length,c.sampleRate);b.copyToChannel?b.copyToChannel(d,0):b.getChannelData(0).set(d);sfxCache[id]=b}return sfxCache[id]}
-function playSfx(id,dest,vol=1){const c=getActx();if(!c||!id||id==='none')return;const b=sfxBuf(id);if(!b)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=sfx.vol*vol;s.connect(g);g.connect(dest||c.destination);s.start()}
+function playSfx(id,dest,vol=1){const c=getActx();if(!c||!id||id==='none')return;if(id.startsWith('v:'))return playVoice(id.slice(2),dest);const b=sfxBuf(id);if(!b)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=sfx.vol*vol;s.connect(g);g.connect(dest||c.destination);s.start()}
 const SCN_OF=e=>e.type==='act'?e.act:e.type==='street'?(e.st==='flop'?'flop':'turnriver'):e.type==='reveal'?'reveal':e.type==='res'?(e.win?'win':'lose'):null;
 function sfxOf(e){if(e.sfx==='none')return null;if(e.sfx)return e.sfx;const s=SCN_OF(e);return s?sfx.map[s]:null}
 function srcCues(evs){const out=[];const rev=evs.filter(e=>e.type==='reveal').sort((a,b)=>a.t-b.t)[0];
- for(const e of evs){const id=sfxOf(e);if(id&&id!=='none')out.push({t:e.t,id})}
+ for(const e of evs){const id=sfxOf(e);if(id&&id!=='none'&&sfx.on)out.push({t:e.t,id});const vl=voiceOf(e);if(vl&&voice.g!=='none')out.push({t:e.t+.08,id:'v:'+vl})}
+ if(rev&&myMatch(setup.hole)&&voice.g!=='none')out.push({t:rev.t+.5,id:'v:myhand'});
  if(rev&&myMatch(setup.hole)&&sfx.map.myhand!=='none')out.push({t:rev.t+.3,id:sfx.map.myhand});return out.sort((a,b)=>a.t-b.t)}
-function cuesFor(b){if(!sfx.on)return[];const src=srcCues(b.evs),out=[];let acc=0;
+function cuesFor(b){const src=srcCues(b.evs),out=[];let acc=0;
  for(const g of b.sg){if(g.rate>0){for(const c of src)if(c.t>=g.t0-1e-6&&c.t<=g.t0+g.rate*g.d)out.push({tau:acc+(c.t-g.t0)/g.rate,id:c.id})}
   const fx=g.fx||{},m=sfx.map;
-  if(fx.quiz)[0,1.2,2.4].forEach(d=>out.push({tau:acc+d,id:m.tick}));
-  if(fx.rewind)out.push({tau:acc,id:m.rewind});
-  if(fx.title||fx.title2)out.push({tau:acc+.05,id:m.title});
+  if(fx.quiz&&sfx.on)[0,1.2,2.4].forEach(d=>out.push({tau:acc+d,id:m.tick}));
+  if(fx.rewind&&sfx.on)out.push({tau:acc,id:m.rewind});
+  if((fx.title||fx.title2)&&sfx.on)out.push({tau:acc+.05,id:m.title});
   acc+=g.d}
  return out.filter(c=>c.id&&c.id!=='none').sort((a,b)=>a.tau-b.tau)}
 function renderSfx(){const el=$('#sfxRows');if(!el)return;const opt=cur=>'<option value="none">なし</option>'+SFX_LIB.map(([id,nm])=>`<option value="${id}" ${id===cur?'selected':''}>${nm}</option>`).join('');
@@ -1018,6 +1040,66 @@ $('#sfxOnSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;sfx.o
 $('#sfxVol').oninput=e=>{sfx.vol=+e.target.value;saveSfx()};
 $('#sfxVol').onchange=()=>playSfx('chip1');
 renderSfx();
+/* ---------- 長考の短縮（時間のゆがみ） ---------- */
+let think={th:10,mode:'ff'};try{const v=JSON.parse(localStorage.getItem('hc_think'));if(v)think=Object.assign(think,v)}catch(e){}
+const saveThink=()=>{try{localStorage.setItem('hc_think',JSON.stringify(think))}catch(e){}};
+const GAP_V={ff:2,cut:.5};
+function findGaps(evs,dur){const ts=[0,...evs.filter(e=>['act','street','reveal','res'].includes(e.type)).map(e=>e.t).sort((a,b)=>a-b)];const out=[];
+ for(let i=1;i<ts.length;i++){const a=ts[i-1],b=ts[i];if(b-a>think.th){const s0=a+1,s1=b-1;if(s1-s0>1){const key=a.toFixed(1);out.push({key,s0,s1,len:b-a,mode:(setup.gapModes||{})[key]||think.mode})}}}return out}
+function buildWarp(evs,dur){const P=[];let v=0,cur=0;
+ for(const g of findGaps(evs,dur)){if(g.mode==='keep')continue;P.push({s0:cur,s1:g.s0,v0:v,v1:v+(g.s0-cur)});v+=g.s0-cur;const vl=GAP_V[g.mode];P.push({s0:g.s0,s1:g.s1,v0:v,v1:v+vl,gap:g});v+=vl;cur=g.s1}
+ P.push({s0:cur,s1:Math.max(cur,dur),v0:v,v1:v+Math.max(0,dur-cur)});v+=Math.max(0,dur-cur);return{P,total:v}}
+function wT(W,t){for(const p of W.P)if(t<=p.s1+1e-9){if(p.s1<=p.s0)return p.v0;return p.v0+(Math.max(t,p.s0)-p.s0)*(p.v1-p.v0)/(p.s1-p.s0)}const l=W.P[W.P.length-1];return l.v1+(t-l.s1)}
+function pV(W,v){for(const p of W.P)if(v<=p.v1+1e-9)return p;return W.P[W.P.length-1]}
+function uV(W,v){const p=pV(W,v);if(p.v1<=p.v0)return p.s0;return p.s0+(Math.min(Math.max(v,p.v0),p.v1)-p.v0)*(p.s1-p.s0)/(p.v1-p.v0)}
+function syncB(v,b,tau){const m=mapF(b,tau),p=pV(b.W,m.t),pr=(p.s1-p.s0)/Math.max(1e-6,p.v1-p.v0);syncV(v,{t:uV(b.W,m.t),seg:{rate:m.seg.rate*pr}})}
+function drawGapTag(c,g,k){const lab=`長考 ${Math.round(g.len)}秒 ${g.mode==='ff'?'早送り':'カット'}`;c.save();c.font='800 20px '+theme.font;const w=c.measureText(lab).width+64;const x=W-w-20,y=96;
+ rr(c,x,y,w,40,20);c.fillStyle='rgba(10,8,25,.85)';c.fill();c.strokeStyle='#d8b45a';c.lineWidth=2;c.stroke();c.fillStyle='#d8b45a';
+ if(g.mode==='ff'){[0,1].forEach(i=>{c.beginPath();c.moveTo(x+16+i*12,y+11);c.lineTo(x+28+i*12,y+20);c.lineTo(x+16+i*12,y+29);c.closePath();c.fill()})}
+ else{c.lineWidth=3;c.strokeStyle='#d8b45a';c.beginPath();c.arc(x+22,y+14,5,0,7);c.stroke();c.beginPath();c.arc(x+22,y+27,5,0,7);c.stroke();c.beginPath();c.moveTo(x+26,y+17);c.lineTo(x+42,y+30);c.moveTo(x+26,y+24);c.lineTo(x+42,y+11);c.stroke()}
+ txt(c,lab,x+50,y+21,20,'#fff','left',800);c.restore();
+ if(g.mode==='cut'&&k<.35){c.fillStyle=`rgba(255,255,255,${.5*(1-k/.35)})`;c.fillRect(0,0,W,H)}}
+function renderThink(){const el=$('#gapList');if(!el)return;$('#thTh').value=String(think.th);$$('#thMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===think.mode));
+ if(!eReady){el.innerHTML='';return}const gs=findGaps(events,duration);
+ if(!gs.length){el.innerHTML=`<p class="hint">${think.th}秒以上アクションがない区間はありません。</p>`;return}
+ const after=gs.reduce((a,g)=>a+(g.mode==='keep'?g.s1-g.s0:GAP_V[g.mode]),0),before=gs.reduce((a,g)=>a+g.s1-g.s0,0);
+ el.innerHTML=gs.map(g=>`<div class="gp"><span class="tm">${g.s0.toFixed(1)}〜${g.s1.toFixed(1)}秒</span><span>長考 ${Math.round(g.len)}秒</span><select class="t" data-g="${g.key}"><option value="ff" ${g.mode==='ff'?'selected':''}>早送り（2秒）</option><option value="cut" ${g.mode==='cut'?'selected':''}>カット</option><option value="keep" ${g.mode==='keep'?'selected':''}>そのまま</option></select></div>`).join('')+
+  `<p class="hint">長考の区間 ${before.toFixed(1)}秒 → ${after.toFixed(1)}秒（動画全体で ${(before-after).toFixed(1)}秒短くなります）。動画には右上に「長考 〇秒 早送り／カット」と表示されます。</p>`}
+$('#thTh').onchange=e=>{think.th=+e.target.value;saveThink();renderThink();renderEv()};
+$('#thMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;think.mode=b.dataset.m;setup.gapModes={};saveThink();renderThink();renderEv();saveTake()};
+$('#gapList').onchange=e=>{const k=e.target.dataset.g;if(!k)return;setup.gapModes=setup.gapModes||{};setup.gapModes[k]=e.target.value;renderThink();renderEv();saveTake()};
+
+/* ---------- アクションのコール（声） ---------- */
+const VLINES=[['check','チェック','Check'],['call','コール','Call'],['bet','ベット','Bet'],['raise','レイズ','Raise'],['allin','オールイン','All in!'],['fold','フォールド','Fold'],['flop','フロップ','Flop'],['turn','ターン','Turn'],['river','リバー','River'],['myhand','マイハン','My hand!'],['win','勝ち','Winner!'],['lose','負け','Nice try']];
+let voice={g:'male',vol:1};try{const v=JSON.parse(localStorage.getItem('hc_voice'));if(v)voice=Object.assign(voice,v)}catch(e){}
+const saveVoice=()=>{try{localStorage.setItem('hc_voice',JSON.stringify(voice))}catch(e){}};
+const vBuf={},vSrc={};
+function trimBuf(b){const c=getActx(),d=b.getChannelData(0);let s=0,e=d.length-1;const th=.02;while(s<d.length&&Math.abs(d[s])<th)s++;while(e>s&&Math.abs(d[e])<th)e--;s=Math.max(0,s-Math.floor(.02*b.sampleRate));e=Math.min(d.length-1,e+Math.floor(.06*b.sampleRate));
+ if(e<=s)return b;const o=c.createBuffer(1,e-s+1,b.sampleRate);o.getChannelData(0).set(d.subarray(s,e+1));return o}
+async function decodeBlob(bl){const c=getActx();const ab=await bl.arrayBuffer();return await new Promise((res,rej)=>c.decodeAudioData(ab,res,rej))}
+async function loadVoice(g,line){const key=g+'/'+line;if(vBuf[key]!==undefined)return vBuf[key];
+ try{const bl=await DB.vget(key);if(bl){vBuf[key]=trimBuf(await decodeBlob(bl));vSrc[key]='rec';return vBuf[key]}}catch(e){}
+ for(const ext of['m4a','mp3','wav']){try{const r=await fetch(`voice/${g}/${line}.${ext}`);if(r.ok){vBuf[key]=trimBuf(await decodeBlob(await r.blob()));vSrc[key]='pack';return vBuf[key]}}catch(e){}}
+ vBuf[key]=null;vSrc[key]='none';return null}
+async function preloadVoice(){if(voice.g==='none')return;await Promise.all(VLINES.map(l=>loadVoice(voice.g,l[0])))}
+function voiceOf(e){if(e.type==='act')return e.act;if(e.type==='street')return e.st;if(e.type==='res')return e.win?'win':'lose';return null}
+function playVoice(line,dest){const c=getActx();if(!c||voice.g==='none')return;const b=vBuf[voice.g+'/'+line];if(!b)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=voice.vol;s.connect(g);g.connect(dest||c.destination);s.start()}
+async function renderVoice(){const el=$('#vRows');if(!el)return;$$('#vSeg button').forEach(b=>b.classList.toggle('on',b.dataset.g===voice.g));$('#vVol').value=voice.vol;
+ if(voice.g==='none'){el.innerHTML='<p class="hint">コールの声は入りません。</p>';return}
+ getActx();await preloadVoice();
+ el.innerHTML=VLINES.map(([k,nm,en])=>{const st=vSrc[voice.g+'/'+k];return `<div class="vr"><span>${nm}<br><small style="color:var(--sub)">${en}</small></span><span class="vst ${st==="rec"?"vrec":st}">${st==='rec'?'録音済み':st==='pack'?'同梱の声':'未収録'}</span><button class="pl" data-vp="${k}" aria-label="試聴" ${st==='none'?'disabled':''}><svg width="14" height="14" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></button><button class="pl recb" data-vr="${k}" aria-label="録音"><svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="currentColor"/></svg></button>${st==='rec'?`<button class="pl" data-vd="${k}" aria-label="録音を消す"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`:'<span></span>'}</div>`}).join('')}
+$('#vSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;voice.g=b.dataset.g;saveVoice();renderVoice()};
+$('#vVol').oninput=e=>{voice.vol=+e.target.value;saveVoice()};
+let vRec=null;
+$('#vRows').onclick=async e=>{const p=e.target.closest('[data-vp]'),r=e.target.closest('[data-vr]'),d=e.target.closest('[data-vd]');
+ if(p){getActx();playVoice(p.dataset.vp);return}
+ if(d){const key=voice.g+'/'+d.dataset.vd;await DB.vdel(key);delete vBuf[key];renderVoice();return}
+ if(r){if(vRec){vRec.stop();return}const line=r.dataset.vr,key=voice.g+'/'+line;
+  try{const ms=await navigator.mediaDevices.getUserMedia({audio:true});const mr=new MediaRecorder(ms);const ch=[];mr.ondataavailable=ev=>ev.data.size&&ch.push(ev.data);
+   mr.onstop=async()=>{ms.getTracks().forEach(t=>t.stop());vRec=null;clearTimeout(tm);r.classList.remove('on');const bl=new Blob(ch,{type:mr.mimeType||'audio/mp4'});await DB.vput(key,bl);delete vBuf[key];await renderVoice();playVoice(line)};
+   vRec=mr;mr.start();r.classList.add('on');toast(`「${VLINES.find(x=>x[0]===line)[2]}」と言ってください（もう一度押すと終了）`);const tm=setTimeout(()=>{if(mr.state==='recording')mr.stop()},3000)}
+  catch(err){toast('マイクを使えませんでした')}}};
+renderThink();renderVoice();
 
 /* ---------- オープニング → 使い方 ---------- */
 const LOGO=`<svg class="op-logo" viewBox="0 0 128 128"><rect class="fr" x="34" y="10" width="60" height="108" rx="14" fill="none" stroke="#21e6ff" stroke-width="6"/><circle class="dot" cx="80" cy="24" r="5" fill="#ff3b5c"/><path class="sp" d="M64 44C80 58 86 66 86 74A11 11 0 0 1 67 81L70 92H58L61 81A11 11 0 0 1 42 74C42 66 48 58 64 44Z" fill="#ff2fa8"/></svg>`;
@@ -1049,7 +1131,7 @@ const GUIDE=[
  {t:'「勝ち／負け」で撮影終了',d:'結果を押すと、チップを回収する様子まで残すために8秒後に自動で撮影が終わります。「撮影を続ける」「今すぐ終了」も選べます。',
   art:()=>PH(`<rect width="124" height="200" rx="8" fill="#123b28"/><rect x="12" y="60" width="100" height="70" rx="12" fill="rgba(0,0,0,.6)"/><text x="62" y="98" text-anchor="middle" font-size="30" font-weight="900" fill="#21e6ff">WIN</text><text x="62" y="120" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">+53,800</text>
    <rect x="6" y="150" width="112" height="34" rx="8" fill="#141426" stroke="#d8b45a"/><text x="62" y="171" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">8秒後に撮影を終了します</text>`)},
- {t:'編集する（NGなら削除）',d:'撮影が終わると編集画面に移ります。カードの入力、表示タイミングの調整（0.5秒単位）、視点の追加、テロップを入れられます。撮り直したいときは「NG」で丸ごと削除できます。',
+ {t:'編集する（NGなら削除）',d:'撮影が終わると編集画面に移ります。カードの入力、表示タイミングの調整（0.5秒単位）、視点の追加、テロップを入れられます。長考した区間は自動で早送り（またはカット）され、効果音とアクションのコールの声も入ります。撮り直したいときは「NG」で丸ごと削除できます。',
   art:()=>PH(`<rect x="70" y="0" width="54" height="18" rx="5" fill="#e2534a"/><text x="97" y="12" text-anchor="middle" font-size="7" font-weight="800" fill="#fff">NG（削除）</text>
    <rect y="24" width="124" height="22" rx="5" fill="#07070d" stroke="#2a2a44"/>${[10,30,44,62,80,100].map((x,i)=>`<rect x="${x}" y="28" width="3" height="14" rx="1.5" fill="${['#d8b45a','#5ab0ff','#d8b45a','#ff2fa8','#5ab0ff','#e2534a'][i]}"/>`).join('')}
    ${[['フロップ','A 7 2'],['ターン','?'],['リバー','?'],['相手1','未入力']].map(([a,b],i)=>`<text x="0" y="${70+i*30}" font-size="8" fill="#9a9ac0">${a}</text><text x="48" y="${70+i*30}" font-size="9" font-weight="800" fill="#fff">${b}</text><rect x="94" y="${60+i*30}" width="30" height="14" rx="4" fill="#1d1d30" stroke="#2a2a44"/><text x="109" y="${70+i*30}" text-anchor="middle" font-size="7" fill="#fff">入力</text>`).join('')}
