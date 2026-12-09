@@ -70,7 +70,7 @@ button{cursor:pointer}
 .themes button.on{background:var(--accent);color:#111;border-color:var(--accent);font-weight:700}
 </style>
 <header class="top">
-  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="2" width="13" height="17" rx="2.5" fill="var(--accent)"/><path d="M14.5 7.5c-1.8 1.6-3 2.7-3 4a1.6 1.6 0 0 0 3 .8 1.6 1.6 0 0 0 3-.8c0-1.3-1.2-2.4-3-4z" fill="#111"/></svg>HandCut<button class="hbtn" id="guideBtn" aria-label="使い方"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/></svg>使い方</button><small id="verTag" style="margin-left:8px">v1.3</small></div>
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="2" width="13" height="17" rx="2.5" fill="var(--accent)"/><path d="M14.5 7.5c-1.8 1.6-3 2.7-3 4a1.6 1.6 0 0 0 3 .8 1.6 1.6 0 0 0 3-.8c0-1.3-1.2-2.4-3-4z" fill="#111"/></svg>HandCut<button class="hbtn" id="guideBtn" aria-label="使い方"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/></svg>使い方</button><small id="verTag" style="margin-left:8px">v1.4</small></div>
   <div class="themes" id="themeBar" style="display:none"></div>
 </header>
 
@@ -113,6 +113,9 @@ body.recmode #recBtn{min-height:44px}
 .onames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .crow{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.crow:first-child{border-top:0}.crow .ops{display:flex;gap:4px}
 .mc.back{background:repeating-linear-gradient(45deg,#ff2fa8 0 4px,#7a1450 4px 8px);border-color:#ff2fa8;color:#fff}
+.sx{display:grid;grid-template-columns:minmax(0,1fr) 168px 40px;gap:6px;align-items:center;padding:5px 0;border-top:1px solid var(--line);font-size:13px}.sx:first-child{border-top:0}.sx select{padding:6px 8px;font-size:14px}
+.pl{width:40px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);display:grid;place-items:center}
+.ev select{margin-top:4px;padding:4px 6px;font-size:12px;width:auto;max-width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--ink)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .big{width:100%;min-height:54px;font-size:16px}
@@ -214,6 +217,11 @@ input.t,select.t,textarea.t{width:100%;background:var(--bg);border:1px solid var
     <div class="card"><h3>カードの入力（撮影中に入れなかった分はここで）</h3><div id="cardRows"></div>
       <p class="hint">相手のハンドはショーダウンで分かった人だけ入力してください。勝率表示と答え合わせに使います。</p></div>
     <div class="card"><h3>画角</h3><div class="seg fitSeg"><button data-fit="cover">画面いっぱい</button><button data-fit="contain">全体を入れる</button></div></div>
+    <div class="card"><h3>効果音（アクションの瞬間に自動で入ります）</h3>
+      <div class="row" style="flex-wrap:nowrap"><div class="seg" id="sfxOnSeg" style="flex:1"><button data-on="1">入れる</button><button data-on="0">入れない</button></div></div>
+      <div class="row" style="margin-top:8px;flex-wrap:nowrap"><span style="font-size:13px;color:var(--sub);white-space:nowrap">音量</span><input type="range" id="sfxVol" min="0" max="1" step="0.05" style="flex:1;accent-color:var(--accent)"></div>
+      <div id="sfxRows" style="margin-top:6px"></div>
+      <p class="hint">場面ごとに音を選べます（右のボタンで試聴）。1つの場面だけ変えたいときは、下の「表示タイミングの調整」で各行の音を選んでください。再生ボタンで動画と一緒に確認できます。</p></div>
     <div class="card"><h3>テロップ・字幕</h3>
       <label class="f">タイトルテロップ</label><input class="t" id="hook2">
       <div class="row" style="margin-top:8px"><label class="f" style="margin:0">ベット額の表示</label>
@@ -722,20 +730,23 @@ function prepEdit(){eReady=true;renderCards();$('#takeInfo').textContent=`撮影
  if(rawBlob){eVideo=document.createElement('video');eVideo.src=URL.createObjectURL(rawBlob);eVideo.muted=false;eVideo.playsInline=true;eVideo.preload='auto'}
  $('#scrub').max=duration.toFixed(1);eT=0;renderEv()}
 function curT(){if(ePlaying){eT=eVideo?eVideo.currentTime:(performance.now()-eStart)/1000;if(eT>=duration){ePlaying=false;eT=duration;$('#playBtn').textContent='再生';if(eVideo)eVideo.pause()}}return eT}
+let lastEt=0;
 function drawEdit(){const t=curT(),now=performance.now()/1000;
+ if(ePlaying&&sfx.on&&t>lastEt&&t-lastEt<.5)for(const c of srcCues(events))if(c.t>lastEt&&c.t<=t)playSfx(c.id);lastEt=t;
  drawBg(ecx,theme,now,eVideo&&eVideo.readyState>=2?eVideo:null,camAt(events,t));
  overlay(ecx,theme,stateAt(events,t),t,setup.hook&&t<4.5?setup.hook:'',{real:!!(eVideo&&eVideo.readyState>=2)});
  $('#scrub').value=t;$('#eTime').textContent=t.toFixed(1)+' / '+duration.toFixed(1)+'秒';
  const ph=$('#tl .ph');if(ph)ph.style.left=(t/Math.max(duration,.1)*100)+'%'}
-$('#playBtn').onclick=()=>{if(ePlaying){ePlaying=false;if(eVideo)eVideo.pause();$('#playBtn').textContent='再生';return}
+$('#playBtn').onclick=()=>{getActx();if(ePlaying){ePlaying=false;if(eVideo)eVideo.pause();$('#playBtn').textContent='再生';return}
  if(eT>=duration-.05)eT=0;ePlaying=true;$('#playBtn').textContent='一時停止';if(eVideo){eVideo.currentTime=eT;eVideo.play().catch(()=>{})}else eStart=performance.now()-eT*1000};
 $('#scrub').oninput=e=>{eT=+e.target.value;if(eVideo)eVideo.currentTime=eT;if(ePlaying&&!eVideo)eStart=performance.now()-eT*1000};
 function evLabel(e){if(e.type==='reveal')return'自分のハンド公開（自動でアップ）';if(e.type==='view')return'視点：'+(VIEWS[e.view]||VIEWS.full).nm;if(e.type==='street')return STN[e.st]+'　'+e.cards.map(c=>known(c)?rkTxt(c[0])+({s:'♤',h:'♡',d:'♢',c:'♧'})[c[1]]:'?').join(' ');
  if(e.type==='res')return e.win?'結果：勝ち':'結果：負け';return(normWho(e.who)==='hero'?'自分':nameOf(e.who))+'　'+ACT[e.act]+(e.amount?'　'+fmt(e.amount):'')}
 function renderEv(){const s=[...events].sort((a,b)=>a.t-b.t);
- $('#evList').innerHTML=s.length?s.map(e=>`<div class="ev"><span class="tm">${e.t.toFixed(1)}秒</span><span>${evLabel(e)}</span><span class="ops"><button data-i="${events.indexOf(e)}" data-d="-0.5">-0.5</button><button data-i="${events.indexOf(e)}" data-d="0.5">+0.5</button><button data-i="${events.indexOf(e)}" data-d="x">削除</button></span></div>`).join(''):'<p class="hint">入力されたアクションはありません。</p>';
+ $('#evList').innerHTML=s.length?s.map(e=>`<div class="ev"><span class="tm">${e.t.toFixed(1)}秒</span><span>${evLabel(e)}${SCN_OF(e)||e.type==='view'?`<br><select data-sx="${events.indexOf(e)}">${['auto','none',...SFX_LIB.map(x=>x[0])].map(id=>`<option value="${id}" ${(e.sfx||'auto')===id?'selected':''}>${id==='auto'?'効果音：自動（'+((SFX_LIB.find(x=>x[0]===(SCN_OF(e)?sfx.map[SCN_OF(e)]:''))||['','なし'])[1])+'）':id==='none'?'効果音：なし':'効果音：'+SFX_LIB.find(x=>x[0]===id)[1]}</option>`).join('')}</select>`:''}</span><span class="ops"><button data-i="${events.indexOf(e)}" data-d="-0.5">-0.5</button><button data-i="${events.indexOf(e)}" data-d="0.5">+0.5</button><button data-i="${events.indexOf(e)}" data-d="x">削除</button></span></div>`).join(''):'<p class="hint">入力されたアクションはありません。</p>';
  $('#tl').innerHTML=s.map(e=>`<b class="${e.type==='street'?'s':e.type==='res'?'r':e.type==='view'||e.type==='reveal'?'v':''}" style="left:${e.t/Math.max(duration,.1)*100}%"></b>`).join('')+'<i class="ph"></i>'}
-$('#evList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ev=events[+b.dataset.i];
+$('#evList').onchange=e=>{const i=e.target.dataset.sx;if(i==null)return;const ev=events[+i];ev.sfx=e.target.value==='auto'?undefined:e.target.value;playSfx(sfxOf(ev));saveTake()};
+$('#evList').onclick=e=>{if(e.target.tagName==='SELECT')return;const b=e.target.closest('button');if(!b)return;const ev=events[+b.dataset.i];
  if(b.dataset.d==='x')events.splice(+b.dataset.i,1);else{ev.t=Math.min(duration,Math.max(0,ev.t+ +b.dataset.d));eT=ev.t;if(eVideo)eVideo.currentTime=eT}renderEv()};
 $('#addViewBtn').onclick=()=>{const v=$('#addView').value,t=eT;events.push(v==='reveal'?{t,type:'reveal'}:{t,type:'view',view:v});renderEv();toast(t.toFixed(1)+'秒に視点を追加しました')};
 $('#hook2').oninput=e=>{setup.hook=e.target.value;$('#hook').value=e.target.value};
@@ -896,16 +907,18 @@ let _ru=null,_rb=null;function rawURL(){if(_rb!==rawBlob){_rb=rawBlob;_ru=URL.cr
 function syncV(v,m){const tt=Math.max(0,m.t),r=m.seg.rate;if(r<=0||r>2){if(!v.paused)v.pause();if(Math.abs(v.currentTime-tt)>.08&&!v.seeking)v.currentTime=tt}else{if(v.playbackRate!==r)v.playbackRate=r;if(Math.abs(v.currentTime-tt)>.35&&!v.seeking)v.currentTime=tt;if(v.paused)v.play().catch(()=>{})}}
 
 /* 書き出し：選んだタイプごとに1本ずつ合成（音声つき） */
-let actx=null,quality=1080;
+let quality=1080;
 $('#qSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;quality=+b.dataset.q;$$('#qSeg button').forEach(x=>x.classList.toggle('on',x===b))};
 function exportOne(b){return new Promise(res=>{const m=recMime(),xc=$('#xcv');xc.width=quality===720?720:1080;xc.height=quality===720?1280:1920;const sc=xc.width/W,c=xc.getContext('2d');
- const vs=xc.captureStream(30);let v=null,src=null;
- if(rawBlob&&b.evs===events){v=mkV();v.muted=false;try{src=actx.createMediaElementSource(v);const dst=actx.createMediaStreamDestination();src.connect(dst);dst.stream.getAudioTracks().forEach(t=>vs.addTrack(t))}catch(e){v.muted=true}}
+ const vs=xc.captureStream(30);let v=null,src=null,dst=null;try{dst=actx.createMediaStreamDestination();dst.stream.getAudioTracks().forEach(t=>vs.addTrack(t))}catch(e){dst=null}
+ if(rawBlob&&b.evs===events){v=mkV();v.muted=false;try{src=actx.createMediaElementSource(v);src.connect(dst)}catch(e){v.muted=true}}
+ const cues=dst?cuesFor(b):[];let ci=0;
  let rec;try{rec=new MediaRecorder(vs,m?{mimeType:m,videoBitsPerSecond:quality===720?5e6:10e6,audioBitsPerSecond:128000}:undefined)}catch(e){rec=new MediaRecorder(vs)}
  const ch=[];rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
  rec.onstop=()=>{try{if(src)src.disconnect()}catch(e){}if(v){v.pause();v.removeAttribute('src');v.load()}res(new Blob(ch,{type:(rec.mimeType||'video/mp4').split(';')[0]}))};
  const go2=()=>{const st=performance.now();rec.start(1000);
   const step=()=>{const tau=(performance.now()-st)/1000;if(tau>=b.dur){rec.stop();return}
+   while(ci<cues.length&&cues[ci].tau<=tau){playSfx(cues[ci].id,dst);ci++}
    if(v)syncV(v,mapF(b,tau));c.setTransform(sc,0,0,sc,0,0);renderF(c,b,tau,v);c.setTransform(1,0,0,1,0,0);
    $('#expProg').textContent=`書き出し中：${b.f.nm}（${Math.round(tau/b.dur*100)}%）`;requestAnimationFrame(step)};step()};
  if(v){v.addEventListener('canplay',go2,{once:true});v.load()}else go2()})}
@@ -914,7 +927,7 @@ function stamp(){const d=new Date();return d.getFullYear()+pad(d.getMonth()+1)+p
 function saveFile(file){if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).catch(()=>{})}
  else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove();toast('ダウンロードしました')}}
 $('#expBtn').onclick=async()=>{if(recMime()===null||!$('#xcv').captureStream){$('#expProg').textContent='このブラウザは動画の書き出しに対応していません。iPhoneのSafariで開いてください。';return}
- try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();await actx.resume()}catch(e){}
+ getActx();try{await actx.resume()}catch(e){}
  const ids=selF.length?selF:['full'];const btn=$('#expBtn');btn.disabled=true;ePlaying=false;if(eVideo)eVideo.pause();$('#expOut').innerHTML='';saveTake();await wakeOn();const sp=stamp();
  for(const[i,id]of ids.entries()){const b=buildF(FMTS.find(f=>f.id===id),events,duration);const blob=await exportOne(b);
   const ext=blob.type.includes('webm')?'webm':'mp4',file=new File([blob],`HandCut_${sp}_${i+1}_${id}.${ext}`,{type:blob.type||'video/mp4'});
@@ -951,6 +964,61 @@ let tTimer;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add
 
 let saved='neon';
 applyTheme(THEMES.find(t=>t.id===saved)||THEMES[0]);renderHole();readSetup();setRecBtn();renderPlat();renderTags();renderPostVids();renderExpTypes();loop();
+/* ---------- 効果音（アプリ内で合成） ---------- */
+let actx=null;
+function getActx(){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume()}catch(e){}return actx}
+const SFX_LIB=[['chip1','チップ少し'],['chip2','チップ大量'],['knock','ノック'],['swish','カード滑らせ'],['flip','カードめくり'],['deal3','カード3枚'],['whoosh','シュッ'],['impact','ドン（重低音）'],['riser','ライザー'],['sparkle','キラッ'],['win','ファンファーレ'],['lose','ブブー'],['tick','カチッ'],['rewind','巻き戻し'],['pop','ポン']];
+const SFX_SCENES=[['check','チェック','knock'],['call','コール','chip1'],['bet','ベット','chip1'],['raise','レイズ','chip2'],['allin','オールイン','impact'],['fold','フォールド','swish'],['flop','フロップ','deal3'],['turnriver','ターン・リバー','flip'],['reveal','ハンド公開','whoosh'],['myhand','マイハン','sparkle'],['win','勝ち','win'],['lose','負け','lose'],['tick','カウントダウン（クイズ型）','tick'],['rewind','巻き戻し（結末先出し型）','rewind'],['title','テロップ表示','pop']];
+let sfx={on:true,vol:.8,map:Object.fromEntries(SFX_SCENES.map(s=>[s[0],s[2]]))};
+try{const v=JSON.parse(localStorage.getItem('hc_sfx'));if(v){sfx.on=v.on!==false;sfx.vol=v.vol??.8;Object.assign(sfx.map,v.map||{})}}catch(e){}
+const saveSfx=()=>{try{localStorage.setItem('hc_sfx',JSON.stringify(sfx))}catch(e){}};
+const sfxCache={};
+function synth(id,sr){const L=s=>new Float32Array(Math.ceil(s*sr)),N=()=>Math.random()*2-1,P2=Math.PI*2;
+ const clink=(o,t0,f,a)=>{const i0=Math.floor(t0*sr);for(let i=0;i<sr*.25&&i0+i<o.length;i++){const t=i/sr;o[i0+i]+=a*(.55*Math.sin(P2*f*t)*Math.exp(-t/.05)+.3*Math.sin(P2*f*2.76*t)*Math.exp(-t/.03)+.18*Math.sin(P2*f*5.4*t)*Math.exp(-t/.018))+(t<.004?a*.6*N()*(1-t/.004):0)}};
+ const flipAt=(o,t0,a=1)=>{const i0=Math.floor(t0*sr);let y=0,px=0;for(let i=0;i<sr*.09&&i0+i<o.length;i++){const t=i/sr,x=N()*Math.exp(-t/.014);const hp=x-px;px=x;y=.6*y+.4*hp;o[i0+i]+=a*(y*1.6+(t<.002?.5:0))}};
+ let o;switch(id){
+ case'chip1':o=L(.35);clink(o,0,3200,.6);clink(o,.045,3700,.5);clink(o,.09,2900,.45);break;
+ case'chip2':o=L(.7);for(let k=0;k<10;k++)clink(o,Math.random()*.38,2600+Math.random()*1600,.25+Math.random()*.3);break;
+ case'knock':o=L(.4);for(const t0 of[0,.15]){const i0=Math.floor(t0*sr);let y=0;for(let i=0;i<sr*.18;i++){const t=i/sr;y+=.08*(N()-y);o[i0+i]+=.9*Math.sin(P2*150*t)*Math.exp(-t/.05)+.5*Math.sin(P2*85*t)*Math.exp(-t/.07)+y*2*Math.exp(-t/.02)}}break;
+ case'swish':{const T=.32;o=L(T);let lp=0,hp=0,px=0;for(let i=0;i<o.length;i++){const t=i/sr,k=t/T,x=N();const a=.02+.25*k;lp+=a*(x-lp);hp=.9*(hp+lp-px);px=lp;o[i]=hp*Math.pow(Math.sin(Math.PI*k),2)*2.2}}break;
+ case'flip':o=L(.12);flipAt(o,0);break;
+ case'deal3':o=L(.42);flipAt(o,0);flipAt(o,.13,.9);flipAt(o,.26,.85);break;
+ case'whoosh':{const T=.6;o=L(T);let lp=0;for(let i=0;i<o.length;i++){const t=i/sr,k=t/T;lp+=(.01+.3*k*k)*(N()-lp);o[i]=lp*Math.sin(Math.PI*Math.pow(k,.7))*3}}break;
+ case'impact':{const T=1.4;o=L(T);let ph=0,lp=0;for(let i=0;i<o.length;i++){const t=i/sr,f=40+60*Math.exp(-t/.12);ph+=P2*f/sr;lp+=.05*(N()-lp);o[i]=Math.tanh(1.6*(Math.sin(ph)*Math.exp(-t/.5)+lp*3*Math.exp(-t/.07)+.4*Math.sin(ph*2)*Math.exp(-t/.2)))}}break;
+ case'riser':{const T=1.1;o=L(T);let ph=0,lp=0;for(let i=0;i<o.length;i++){const t=i/sr,k=t/T,f=180+700*k*k;ph+=f/sr;lp+=(.02+.4*k)*(N()-lp);o[i]=(.35*(2*(ph%1)-1)+.6*lp)*k*k*(k>.96?(1-k)*25:1)}}break;
+ case'sparkle':o=L(1);[1568,2093,2637,3136,4186].forEach((f,j)=>{const i0=Math.floor(j*.06*sr);for(let i=0;i0+i<o.length;i++){const t=i/sr;o[i0+i]+=.22*(Math.sin(P2*f*t)+.4*Math.sin(P2*f*2.01*t))*Math.exp(-t/.25)}});break;
+ case'win':{o=L(1.4);[[523,0,.25],[659,.1,.25],[784,.2,.25],[1047,.32,.9]].forEach(([f,t0,d])=>{const i0=Math.floor(t0*sr);for(let i=0;i<d*sr&&i0+i<o.length;i++){const t=i/sr,e=Math.min(1,t/.01)*Math.exp(-t/(d*.6));let v=0;for(let h=1;h<=7;h+=2)v+=Math.sin(P2*f*h*t)/(h*h);o[i0+i]+=.45*v*e}});const c=synth('chip2',sr);for(let i=0;i<c.length;i++)o[i+Math.floor(.05*sr)]+=.35*c[i]}break;
+ case'lose':{o=L(.8);let ph=0,lp=0;for(let i=0;i<o.length;i++){const t=i/sr,f=(t<.28?330:247)*(1+.015*Math.sin(P2*6*t));ph+=f/sr;lp+=.15*((2*(ph%1)-1)-lp);const e=t<.28?Math.min(1,t/.01)*(t>.25?(.28-t)/.03:1):Math.min(1,(t-.28)/.01)*Math.exp(-(t-.28)/.35);o[i]=.6*lp*e}}break;
+ case'tick':o=L(.06);for(let i=0;i<o.length;i++){const t=i/sr;o[i]=.8*Math.sin(P2*2200*t)*Math.exp(-t/.008)+(t<.002?.5*N():0)}break;
+ case'rewind':{const T=.85;o=L(T);let ph=0,lp=0;for(let i=0;i<o.length;i++){const t=i/sr,k=t/T,f=250+1400*k;ph+=f/sr;lp+=.2*(N()-lp);o[i]=(.5*Math.sin(P2*ph)+.3*lp)*(.6+.4*Math.sin(P2*18*t))*Math.sin(Math.PI*k)}}break;
+ case'pop':o=L(.18);{let ph=0;for(let i=0;i<o.length;i++){const t=i/sr;ph+=(300+600*Math.exp(-t/.03))/sr;o[i]=.8*Math.sin(P2*ph)*Math.exp(-t/.06)}}break;
+ default:o=L(.01)}
+ let m=0;for(const v of o)m=Math.max(m,Math.abs(v));if(m>0)for(let i=0;i<o.length;i++)o[i]*=.9/m;return o}
+function sfxBuf(id){const c=getActx();if(!c)return null;if(!sfxCache[id]){const d=synth(id,c.sampleRate),b=c.createBuffer(1,d.length,c.sampleRate);b.copyToChannel?b.copyToChannel(d,0):b.getChannelData(0).set(d);sfxCache[id]=b}return sfxCache[id]}
+function playSfx(id,dest,vol=1){const c=getActx();if(!c||!id||id==='none')return;const b=sfxBuf(id);if(!b)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=sfx.vol*vol;s.connect(g);g.connect(dest||c.destination);s.start()}
+const SCN_OF=e=>e.type==='act'?e.act:e.type==='street'?(e.st==='flop'?'flop':'turnriver'):e.type==='reveal'?'reveal':e.type==='res'?(e.win?'win':'lose'):null;
+function sfxOf(e){if(e.sfx==='none')return null;if(e.sfx)return e.sfx;const s=SCN_OF(e);return s?sfx.map[s]:null}
+function srcCues(evs){const out=[];const rev=evs.filter(e=>e.type==='reveal').sort((a,b)=>a.t-b.t)[0];
+ for(const e of evs){const id=sfxOf(e);if(id&&id!=='none')out.push({t:e.t,id})}
+ if(rev&&myMatch(setup.hole)&&sfx.map.myhand!=='none')out.push({t:rev.t+.3,id:sfx.map.myhand});return out.sort((a,b)=>a.t-b.t)}
+function cuesFor(b){if(!sfx.on)return[];const src=srcCues(b.evs),out=[];let acc=0;
+ for(const g of b.sg){if(g.rate>0){for(const c of src)if(c.t>=g.t0-1e-6&&c.t<=g.t0+g.rate*g.d)out.push({tau:acc+(c.t-g.t0)/g.rate,id:c.id})}
+  const fx=g.fx||{},m=sfx.map;
+  if(fx.quiz)[0,1.2,2.4].forEach(d=>out.push({tau:acc+d,id:m.tick}));
+  if(fx.rewind)out.push({tau:acc,id:m.rewind});
+  if(fx.title||fx.title2)out.push({tau:acc+.05,id:m.title});
+  acc+=g.d}
+ return out.filter(c=>c.id&&c.id!=='none').sort((a,b)=>a.tau-b.tau)}
+function renderSfx(){const el=$('#sfxRows');if(!el)return;const opt=cur=>'<option value="none">なし</option>'+SFX_LIB.map(([id,nm])=>`<option value="${id}" ${id===cur?'selected':''}>${nm}</option>`).join('');
+ el.innerHTML=SFX_SCENES.map(([k,nm])=>`<div class="sx"><span>${nm}</span><select class="t" data-scn="${k}">${opt(sfx.map[k])}</select><button class="pl" data-pl="${k}" aria-label="試聴"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></button></div>`).join('');
+ $$('#sfxOnSeg button').forEach(b=>b.classList.toggle('on',(b.dataset.on==='1')===sfx.on));$('#sfxVol').value=sfx.vol}
+$('#sfxRows').onchange=e=>{const k=e.target.dataset.scn;if(!k)return;sfx.map[k]=e.target.value;saveSfx();playSfx(sfx.map[k])};
+$('#sfxRows').onclick=e=>{const b=e.target.closest('[data-pl]');if(b)playSfx(sfx.map[b.dataset.pl])};
+$('#sfxOnSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;sfx.on=b.dataset.on==='1';saveSfx();renderSfx()};
+$('#sfxVol').oninput=e=>{sfx.vol=+e.target.value;saveSfx()};
+$('#sfxVol').onchange=()=>playSfx('chip1');
+renderSfx();
+
 /* ---------- オープニング → 使い方 ---------- */
 const LOGO=`<svg class="op-logo" viewBox="0 0 128 128"><rect class="fr" x="34" y="10" width="60" height="108" rx="14" fill="none" stroke="#21e6ff" stroke-width="6"/><circle class="dot" cx="80" cy="24" r="5" fill="#ff3b5c"/><path class="sp" d="M64 44C80 58 86 66 86 74A11 11 0 0 1 67 81L70 92H58L61 81A11 11 0 0 1 42 74C42 66 48 58 64 44Z" fill="#ff2fa8"/></svg>`;
 const PH=(inner,h=230)=>`<svg viewBox="0 0 160 ${h+34}" xmlns="http://www.w3.org/2000/svg" font-family="Hiragino Sans,Noto Sans JP,sans-serif"><rect x="6" y="4" width="148" height="${h+26}" rx="22" fill="#0b0b16" stroke="#21e6ff" stroke-width="3"/><rect x="62" y="11" width="36" height="5" rx="2.5" fill="#21e6ff" opacity=".6"/><g transform="translate(18,26)">${inner}</g></svg>`;
