@@ -36,7 +36,7 @@ button{cursor:pointer}
 .themes button.on{background:var(--accent);color:#111;border-color:var(--accent);font-weight:700}
 </style>
 <header class="top">
-  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="2" width="13" height="17" rx="2.5" fill="var(--accent)"/><path d="M14.5 7.5c-1.8 1.6-3 2.7-3 4a1.6 1.6 0 0 0 3 .8 1.6 1.6 0 0 0 3-.8c0-1.3-1.2-2.4-3-4z" fill="#111"/></svg>HandCut<small id="verTag">v1.1</small></div>
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="2" width="13" height="17" rx="2.5" fill="var(--accent)"/><path d="M14.5 7.5c-1.8 1.6-3 2.7-3 4a1.6 1.6 0 0 0 3 .8 1.6 1.6 0 0 0 3-.8c0-1.3-1.2-2.4-3-4z" fill="#111"/></svg>HandCut<small id="verTag">v1.2</small></div>
   <div class="themes" id="themeBar" style="display:none"></div>
 </header>
 
@@ -106,6 +106,11 @@ input.t,select.t,textarea.t{width:100%;background:var(--bg);border:1px solid var
     <label class="btn sm" style="flex:1">動画ファイルで試す<input type="file" accept="video/*" id="bgFile" hidden></label>
   </div>
   <p class="hint" id="bgNote">カメラを起動すると、映像の上にボード・チップ数・ベット額が重なった状態でプレビューされます。撮影中は画面がスリープしません。カードは撮影後にまとめて入力してもかまいません。</p>
+  <div class="card" id="fovCard" style="display:none"><h3>画角</h3>
+    <div class="who" id="lensBar"></div>
+    <div class="row" id="zoomRow" style="display:none;margin-top:8px;flex-wrap:nowrap"><span style="font-size:13px;color:var(--sub)">ズーム</span><input type="range" id="zoomR" style="flex:1;accent-color:var(--accent)"><span id="zoomV" style="font-variant-numeric:tabular-nums;font-size:14px;min-width:44px;text-align:right">1.0x</span></div>
+    <div style="margin-top:8px"><div class="seg fitSeg"><button data-fit="cover">画面いっぱい</button><button data-fit="contain">全体を入れる</button></div></div>
+    <p class="hint">広く撮るときは「超広角」を選んでください。「全体を入れる」は横長の映像でも左右を切らずに、上下の余白にぼかした映像を敷いて表示します（撮影後に編集画面でも切り替えられます）。</p></div>
   <div id="endBar" class="card" style="display:none;border-color:var(--accent)"><div class="row"><span style="flex:1;font-size:14px" id="endTxt"></span><button class="btn sm" id="endCancel">撮影を続ける</button><button class="btn sm dan" id="endNow">今すぐ終了</button></div></div>
 
   <div class="dock" id="dock">
@@ -174,6 +179,7 @@ input.t,select.t,textarea.t{width:100%;background:var(--bg);border:1px solid var
     <div class="card"><h3>表示タイミングの調整</h3><div id="evList"></div></div>
     <div class="card"><h3>カードの入力（撮影中に入れなかった分はここで）</h3><div id="cardRows"></div>
       <p class="hint">相手のハンドはショーダウンで分かった人だけ入力してください。勝率表示と答え合わせに使います。</p></div>
+    <div class="card"><h3>画角</h3><div class="seg fitSeg"><button data-fit="cover">画面いっぱい</button><button data-fit="contain">全体を入れる</button></div></div>
     <div class="card"><h3>テロップ・字幕</h3>
       <label class="f">タイトルテロップ</label><input class="t" id="hook2">
       <div class="row" style="margin-top:8px"><label class="f" style="margin:0">ベット額の表示</label>
@@ -396,7 +402,9 @@ function camAt(evs,t){const vs=[];for(const e of evs){if(e.type==='view')vs.push
  vs.sort((a,b)=>a.t-b.t);let prev=VIEWS.full,cur=VIEWS.full,ts=-9;for(const x of vs){if(x.t>t)break;prev=cur;cur=VIEWS[x.v]||VIEWS.full;ts=x.t}
  const k=ease((t-ts)/.45),L=(a,b)=>a+(b-a)*k;return{x:L(prev.x,cur.x),y:L(prev.y,cur.y),z:L(prev.z,cur.z)}}
 function drawBg(c,t,now,video,cam){
- if(video&&video.readyState>=2){const vw=video.videoWidth,vh=video.videoHeight,s=Math.max(W/vw,H/vh);c.save();
+ if(video&&video.readyState>=2){const vw=video.videoWidth,vh=video.videoHeight,cont=fitMode==='contain'&&Math.abs(vw/vh-W/H)>.02,s=cont?Math.min(W/vw,H/vh):Math.max(W/vw,H/vh);
+  if(cont){const s0=Math.max(W/vw,H/vh);c.globalAlpha=.5;c.drawImage(video,(W-vw*s0)/2,(H-vh*s0)/2,vw*s0,vh*s0);c.globalAlpha=1;c.fillStyle='rgba(7,6,16,.62)';c.fillRect(0,0,W,H)}
+  c.save();
   if(cam&&cam.z>1.001){const hx=W/2/cam.z,hy=H/2/cam.z;c.translate(W/2,H/2);c.scale(cam.z,cam.z);c.translate(-Math.min(Math.max(cam.x,hx),W-hx),-Math.min(Math.max(cam.y,hy),H-hy))}
   c.drawImage(video,(W-vw*s)/2,(H-vh*s)/2,vw*s,vh*s);c.restore();c.fillStyle='rgba(0,0,0,.15)';c.fillRect(0,0,W,H);return}
  const g=c.createRadialGradient(W/2+Math.sin(now/2.3)*40,H*.45,40,W/2,H/2,H*.75);g.addColorStop(0,t.felt[0]);g.addColorStop(1,t.felt[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -544,17 +552,37 @@ $('#oppN').onchange=()=>renderOppNames();$('#oppNames').addEventListener('input'
 function setRecBtn(){$('#recBtn').innerHTML=recording?'<svg width="18" height="18"><rect x="3" y="3" width="12" height="12" rx="2" fill="#fff"/></svg>撮影を終了':'<svg width="18" height="18"><circle cx="9" cy="9" r="7" fill="#fff"/></svg>撮影を開始';$('#recBadge').style.display=recording?'flex':'none';
  $$('[data-st],[data-act],[data-res],#undoBtn,[data-view],#revealBtn').forEach(b=>b.disabled=!recording);$('#flipBtn').disabled=recording||!camStream;$('#bgFile').disabled=recording;document.body.classList.toggle('recmode',recording);$('#vpop').classList.remove('on');renderWho()}
 function camReady(note){$('#camBtn').style.display='none';$('#recBtn').style.display='';$('#bgNote').textContent=note;setRecBtn()}
-async function startCam(){try{if(camStream)camStream.getTracks().forEach(t=>t.stop());
-  camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1080},height:{ideal:1920},frameRate:{ideal:30}},audio:true});
+async function startCam(devId,auto=true){try{if(camStream)camStream.getTracks().forEach(t=>t.stop());
+  const vc={width:{ideal:1080},height:{ideal:1920},frameRate:{ideal:30}};if(devId)vc.deviceId={exact:devId};else vc.facingMode=facing;
+  camStream=await navigator.mediaDevices.getUserMedia({video:vc,audio:true});
   bgVideo=document.createElement('video');bgVideo.playsInline=true;bgVideo.muted=true;bgVideo.setAttribute('playsinline','');bgVideo.srcObject=camStream;await bgVideo.play();fileMode=false;
-  camReady('カメラの準備ができました。テーブル全体と手元が入る位置にiPhoneを固定して「撮影を開始」を押してください。')}
+  camReady('カメラの準備ができました。テーブル全体と手元が入る位置にiPhoneを固定して「撮影を開始」を押してください。');
+  const ls=await listLenses();if(auto&&!devId){let want=null;try{want=localStorage.getItem('hc_lens')}catch(e){}const hit=ls.find(l=>l.label===want);if(hit&&hit.id!==curDev())return startCam(hit.id,false)}
+  setupZoom()}
  catch(e){$('#bgNote').textContent='カメラを起動できませんでした（'+(e.name||e)+'）。iPhoneの「設定」→「Safari」→「カメラ」「マイク」を「許可」にしてから、もう一度押してください。'}}
-$('#camBtn').onclick=startCam;
-$('#flipBtn').onclick=()=>{facing=facing==='environment'?'user':'environment';startCam()};
+$('#camBtn').onclick=()=>startCam();
+$('#flipBtn').onclick=()=>{facing=facing==='environment'?'user':'environment';startCam(null,false)};
+let lenses=[];
+const curDev=()=>{try{return camStream.getVideoTracks()[0].getSettings().deviceId}catch(e){return''}};
+function lensName(l,i){const t=l.label||'';if(/ultra|超広角/i.test(t))return'超広角 0.5x';if(/telephoto|望遠/i.test(t))return'望遠';if(/triple|トリプル/i.test(t))return'トリプル';if(/dual wide|デュアル広角/i.test(t))return'デュアル広角';if(/dual|デュアル/i.test(t))return'デュアル';if(/front|前面|facetime/i.test(t))return'前面';if(/back|背面|rear|environment/i.test(t))return'広角 1x';return'カメラ'+(i+1)}
+const lensOrder=n=>['超広角 0.5x','広角 1x','デュアル広角','トリプル','デュアル','望遠','前面'].indexOf(n)+1||9;
+async function listLenses(){try{const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');lenses=ds.map((d,i)=>({id:d.deviceId,label:d.label,nm:lensName(d,i)})).sort((a,b)=>lensOrder(a.nm)-lensOrder(b.nm))}catch(e){lenses=[]}
+ $('#fovCard').style.display='';const cd=curDev();
+ $('#lensBar').innerHTML=lenses.length>1?lenses.map(l=>`<button data-lens="${l.id}" class="${l.id===cd?'on':''}">${l.nm}</button>`).join(''):'<span class="hint" style="margin:0">切り替えられるレンズがありません</span>';return lenses}
+$('#lensBar').onclick=e=>{const b=e.target.closest('button');if(!b||recording)return;const l=lenses.find(x=>x.id===b.dataset.lens);try{localStorage.setItem('hc_lens',l?l.label:'')}catch(e){}startCam(b.dataset.lens,false)};
+function setupZoom(){let tr,cap={};try{tr=camStream.getVideoTracks()[0];cap=tr.getCapabilities?tr.getCapabilities():{}}catch(e){}
+ const z=cap.zoom;if(!z||!(z.max>z.min)){$('#zoomRow').style.display='none';return}
+ const r=$('#zoomR');r.min=z.min;r.max=Math.min(z.max,z.min*8);r.step=.1;r.value=(tr.getSettings().zoom)||z.min;$('#zoomV').textContent=(+r.value).toFixed(1)+'x';$('#zoomRow').style.display='flex';
+ r.oninput=()=>{$('#zoomV').textContent=(+r.value).toFixed(1)+'x';tr.applyConstraints({advanced:[{zoom:+r.value}]}).catch(()=>{})}}
+let fitMode='cover';try{fitMode=localStorage.getItem('hc_fit')||'cover'}catch(e){}
+function renderFit(){$$('.fitSeg button').forEach(b=>b.classList.toggle('on',b.dataset.fit===fitMode))}
+$$('.fitSeg').forEach(sg=>sg.onclick=e=>{const b=e.target.closest('button');if(!b)return;fitMode=b.dataset.fit;try{localStorage.setItem('hc_fit',fitMode)}catch(e){}setup.fit=fitMode;renderFit();saveTake()});
+renderFit();
+
 async function wakeOn(){try{if(navigator.wakeLock)wl=await navigator.wakeLock.request('screen')}catch(e){}}
 function wakeOff(){try{if(wl)wl.release()}catch(e){}wl=null}
 function recMime(){if(!window.MediaRecorder)return null;for(const m of['video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'])if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))return m;return''}
-function startRec(){readSetup();$$('.dkb.done').forEach(b=>b.classList.remove('done'));events=[];setup.hole=[];setup.oh={};who='hero';renderWho();renderHole();rawBlob=null;chunks=[];
+function startRec(){readSetup();setup.fit=fitMode;$$('.dkb.done').forEach(b=>b.classList.remove('done'));events=[];setup.hole=[];setup.oh={};who='hero';renderWho();renderHole();rawBlob=null;chunks=[];
  if(fileMode){bgVideo.currentTime=0;bgVideo.play().catch(()=>{});t0=performance.now();recording=true}
  else{const m=recMime();if(m===null){toast('このブラウザは録画に対応していません');return}
   try{recorder=new MediaRecorder(camStream,m?{mimeType:m,videoBitsPerSecond:8e6}:undefined)}catch(e){recorder=new MediaRecorder(camStream)}
@@ -574,6 +602,7 @@ $('#endNow').onclick=()=>stopRec();
 
 $('#bgFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}
  fileBlob=f;fileMode=true;bgVideo=document.createElement('video');bgVideo.src=URL.createObjectURL(f);bgVideo.muted=true;bgVideo.playsInline=true;bgVideo.setAttribute('playsinline','');bgVideo.load();
+ $('#fovCard').style.display='';$('#lensBar').innerHTML='<span class="hint" style="margin:0">動画ファイルではレンズを選べません</span>';$('#zoomRow').style.display='none';
  camReady('動画ファイルを撮影の代わりに使います（'+f.name+'）。「撮影を開始」で頭から再生され、実際の撮影と同じように入力できます。')};
 
 let who='hero';
@@ -874,7 +903,7 @@ $('#ngOk').onclick=async()=>{$('#ngModal').classList.remove('on');ePlaying=false
  $$('.dkb.done').forEach(b=>b.classList.remove('done'));try{await DB.del()}catch(e){}go('rec');toast('撮影をNGとして削除しました')};
 function saveTake(){if(!rawBlob)return;DB.put({raw:rawBlob,events,setup,duration,date:Date.now()}).catch(()=>{})}
 DB.get().then(v=>{if(!v||!v.raw)return;const d=new Date(v.date);$('#resumeTxt').textContent=`前回の撮影（${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}・${Math.round(v.duration)}秒）`;$('#resumeBar').style.display='block';
- $('#resumeBtn').onclick=()=>{rawBlob=v.raw;events=v.events||[];setup=Object.assign(setup,v.setup||{});if(setup.vhole&&setup.vhole.length&&!setup.oh)setup.oh={v1:setup.vhole};if(!setup.opps)setup.opps=[{id:'v1',name:setup.vname||'相手1'}];setup.oh=setup.oh||{};duration=v.duration||0;renderHole();prepEdit();go('edit');$('#resumeBar').style.display='none'}}).catch(()=>{});
+ $('#resumeBtn').onclick=()=>{rawBlob=v.raw;events=v.events||[];setup=Object.assign(setup,v.setup||{});if(setup.vhole&&setup.vhole.length&&!setup.oh)setup.oh={v1:setup.vhole};if(!setup.opps)setup.opps=[{id:'v1',name:setup.vname||'相手1'}];setup.oh=setup.oh||{};if(setup.fit){fitMode=setup.fit;renderFit()}duration=v.duration||0;renderHole();prepEdit();go('edit');$('#resumeBar').style.display='none'}}).catch(()=>{});
 let exported=false;
 function renderPostVids(){const el=$('#postVids');if(!el)return;const ids=selF.length?selF:['full'];
  el.innerHTML=ids.map((id,i)=>`<div class="sl"><i>${i+1}</i><span>${FMTS.find(f=>f.id===id).nm}</span><select class="t" style="width:auto;padding:6px 8px">${['当日','翌日','2日後','3日後','4日後'].map((d,j)=>`<option ${j===i?'selected':''}>${d}</option>`).join('')}</select></div>`).join('')}
