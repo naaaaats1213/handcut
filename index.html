@@ -70,7 +70,7 @@ button{cursor:pointer}
 .themes button.on{background:var(--accent);color:#111;border-color:var(--accent);font-weight:700}
 </style>
 <header class="top">
-  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="2" width="13" height="17" rx="2.5" fill="var(--accent)"/><path d="M14.5 7.5c-1.8 1.6-3 2.7-3 4a1.6 1.6 0 0 0 3 .8 1.6 1.6 0 0 0 3-.8c0-1.3-1.2-2.4-3-4z" fill="#111"/></svg>HandCut<button class="hbtn" id="guideBtn" aria-label="使い方"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/></svg>使い方</button><small id="verTag" style="margin-left:8px">v1.6</small></div>
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="2" width="13" height="17" rx="2.5" fill="var(--accent)"/><path d="M14.5 7.5c-1.8 1.6-3 2.7-3 4a1.6 1.6 0 0 0 3 .8 1.6 1.6 0 0 0 3-.8c0-1.3-1.2-2.4-3-4z" fill="#111"/></svg>HandCut<button class="hbtn" id="guideBtn" aria-label="使い方"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/></svg>使い方</button><small id="verTag" style="margin-left:8px">v1.7</small></div>
   <div class="themes" id="themeBar" style="display:none"></div>
 </header>
 
@@ -116,6 +116,12 @@ body.recmode #recBtn{min-height:44px}
 .sx{display:grid;grid-template-columns:minmax(0,1fr) 168px 40px;gap:6px;align-items:center;padding:5px 0;border-top:1px solid var(--line);font-size:13px}.sx:first-child{border-top:0}.sx select{padding:6px 8px;font-size:14px}
 .pl{width:40px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);display:grid;place-items:center}
 .ev select{margin-top:4px;padding:4px 6px;font-size:12px;width:auto;max-width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+.tbl{width:100%;max-width:360px;display:block;margin:4px auto 0}
+.st{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:5px 0;border-top:1px solid var(--line);font-size:14px}.st:first-child{border-top:0}
+.st .sn{width:24px;height:24px;border-radius:50%;background:#2a2a40;display:grid;place-items:center;font-size:12px;font-weight:800}
+.pb{display:inline-grid;place-items:center;min-width:22px;height:18px;border-radius:9px;font-size:10px;font-weight:900;margin-left:6px;padding:0 4px;vertical-align:middle;font-style:normal}
+.pb.d{background:#fff;color:#111}.pb.sb{background:#d8b45a;color:#111}.pb.bb{background:#ff2fa8;color:#fff}
+.who button .pb{margin-left:4px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .big{width:100%;min-height:54px;font-size:16px}
@@ -185,6 +191,11 @@ input.t,select.t,textarea.t{width:100%;background:var(--bg);border:1px solid var
     </div>
     <label class="f" style="margin-top:8px">相手の名前（動画に表示されます）</label>
     <div class="onames" id="oppNames"></div>
+    <label class="f" style="margin-top:12px">席の配置とディーラーボタン（席をタップするとボタンがそこに移ります）</label>
+    <div id="seatTbl"></div>
+    <div id="seatList"></div>
+    <div class="row" style="margin-top:6px"><button class="btn sm" id="btnNext" style="flex:1">ボタンを次の席へ（次のハンド）</button></div>
+    <p class="hint" id="blindInfo"></p>
     <label class="f" style="margin-top:8px">タイトルテロップ（冒頭のつかみ。撮影後に変更できます）</label>
     <input class="t" id="hook" value="">
   </div>
@@ -223,6 +234,7 @@ input.t,select.t,textarea.t{width:100%;background:var(--bg);border:1px solid var
     <div class="card"><h3>視点の追加（再生位置から切り替え）</h3>
       <div class="row"><select class="t" id="addView" style="flex:1"><option value="full">全体</option><option value="hand">自分のハンド</option><option value="board">テーブル中央</option><option value="chips">自分のチップ</option><option value="opp">相手側</option><option value="reveal">ハンド公開（約3秒アップして戻る）</option></select><button class="btn pri" id="addViewBtn">追加</button></div></div>
     <div class="card"><h3>表示タイミングの調整</h3><div id="evList"></div></div>
+    <div class="card"><h3>このハンドのディーラーボタン</h3><div class="row" style="flex-wrap:nowrap"><select class="t" id="eBtn" style="flex:1"></select></div><p class="hint" id="eBtnInfo"></p></div>
     <div class="card"><h3>カードの入力（撮影中に入れなかった分はここで）</h3><div id="cardRows"></div>
       <p class="hint">相手のハンドはショーダウンで分かった人だけ入力してください。勝率表示と答え合わせに使います。</p></div>
     <div class="card"><h3>画角</h3><div class="seg fitSeg"><button data-fit="cover">画面いっぱい</button><button data-fit="contain">全体を入れる</button></div></div>
@@ -485,6 +497,7 @@ const known=c=>c&&c[0]!=='?';
 let unit='chip';
 function stateAt(evs,t){
  const st={stack:setup.stack,pot:0,street:'PREFLOP',board:[],act:null,res:null,ps:{},maxS:0,folded:new Set(),hasRev:evs.some(e=>e.type==='reveal'),revT:null};
+ if(setup.seats&&setup.seats.length>1){const P=posOf(setup.seats,setup.btn),[sa,ba]=blindAmts();for(const[id,a0]of[[P.sb,sa],[P.bb,ba]]){let a=a0;if(id==='hero'){a=Math.min(a,st.stack);st.stack-=a}st.ps[id]=(st.ps[id]||0)+a;st.pot+=a;st.maxS=Math.max(st.maxS,st.ps[id])}}
  const sorted=[...evs].sort((a,b)=>a.t-b.t);
  for(const e of sorted){if(e.t>t)break;
   if(e.type==='reveal'){if(st.revT==null)st.revT=e.t}
@@ -549,12 +562,13 @@ function overlay(c,t,st,now,hook,o={}){
    txt(c,name,48,py+ph/2,30,'#111','left',800,t.font);txt(c,money(st.stack),W-48,py+ph/2,40,'#111','right',800,t.font)}
   else{rr(c,24,py,W-48,ph,L==='gold'?4:16);c.fillStyle=t.panelBg;c.fill();c.lineWidth=L==='gold'?1.5:2;c.strokeStyle=t.panelLine;if(t.glow){c.shadowColor=t.panelLine;c.shadowBlur=16}c.stroke();c.shadowBlur=0;
    if(L==='gold'){rr(c,30,py+6,W-60,ph-12,2);c.stroke()}
-   txt(c,name,48,py+30,22,t.id==='gold'?t.acc:'rgba(255,255,255,.8)','left',700,t.font);txt(c,'STACK',48,py+60,16,'rgba(255,255,255,.55)','left',700,t.font);
+   txt(c,name,48,py+30,22,t.id==='gold'?t.acc:'rgba(255,255,255,.8)','left',700,t.font);
+   if(setup.seats){c.font='700 22px '+t.font;let bx=48+c.measureText(name).width+12;for(const tg of posTags('hero',setup.seats,setup.btn)){const bw=tg.length>1?40:26;rr(c,bx,py+18,bw,24,12);c.fillStyle=tg==='D'?'#fff':tg==='SB'?'#d8b45a':'#ff2fa8';c.fill();txt(c,tg,bx+bw/2,py+30,14,tg==='BB'?'#fff':'#111','center',900,t.font);bx+=bw+6}}txt(c,'STACK',48,py+60,16,'rgba(255,255,255,.55)','left',700,t.font);
    txt(c,money(st.stack),W-48,py+ph/2,40,t.id==='neon'?'#21e6ff':t.acc,'right',800,t.font);
    txt(c,'NLH '+setup.blind,W/2,py-18,15,'rgba(255,255,255,.75)','center',700,t.font,6)}}
  // 直近のアクション
  if(st.act&&now-st.act.t<2.6&&!st.res){const a=st.act,k=ease((now-a.t)/.3),alpha=Math.min(1,(2.6-(now-a.t))/.4);
-  const who=nameOf(a.who);const label=ACT[a.act]+(a.amount&&a.act!=='call'?'  '+money(a.amount):a.act==='call'&&a.amount?'  '+money(a.amount):'');
+  const who=nameOf(a.who)+(posLabel(a.who)?'（'+posLabel(a.who)+'）':'');const label=ACT[a.act]+(a.amount&&a.act!=='call'?'  '+money(a.amount):a.act==='call'&&a.amount?'  '+money(a.amount):'');
   const ay=o.real?480:L==='cast'?H-250:L==='mini'?by+ch+80:by-90;
   c.save();c.globalAlpha=alpha;c.translate(W/2,ay);c.scale(.6+.4*k,.6+.4*k);
   if(L==='pop'){c.rotate(-.06);const bw=W-90;c.beginPath();for(let i=0;i<28;i++){const an=i/28*Math.PI*2,r=i%2?1:1.18;c.lineTo(Math.cos(an)*bw/2*r*.62,Math.sin(an)*52*r)}c.closePath();c.fillStyle=a.act==='allin'?'#ff4d2e':'#ffd400';c.fill();c.lineWidth=5;c.strokeStyle='#111';c.stroke();
@@ -603,7 +617,7 @@ function loop(){const now=performance.now()/1000;
  requestAnimationFrame(loop)}
 
 function readSetup(){const n=+$('#oppN').value||1,opps=[];for(let i=1;i<=n;i++){const el=$('#on'+i);opps.push({id:'v'+i,name:(el&&el.value.trim())||('相手'+i)})}
- setup={name:$('#pName').value.trim()||'PLAYER',blind:$('#pBlind').value.trim()||'100/200',stack:+$('#pStack').value||0,unit:+$('#pUnit').value||1,hole:setup.hole||[],opps,oh:setup.oh||{},hook:$('#hook').value.trim()};
+ setup={name:$('#pName').value.trim()||'PLAYER',blind:$('#pBlind').value.trim()||'100/200',stack:+$('#pStack').value||0,unit:+$('#pUnit').value||1,hole:setup.hole||[],opps,oh:setup.oh||{},seats:setup.seats,btn:setup.btn,gapModes:setup.gapModes,fit:setup.fit,hook:$('#hook').value.trim()};
  try{localStorage.setItem('hc_setup',JSON.stringify({name:setup.name,blind:setup.blind,stack:setup.stack,unit:setup.unit,opps}))}catch(e){}}
 function renderOppNames(names){const n=+$('#oppN').value||1,cur=names||[...$$('#oppNames input')].map(i=>i.value);
  $('#oppNames').innerHTML=Array.from({length:n},(_,i)=>`<input class="t" id="on${i+1}" placeholder="相手${i+1}" value="${(cur[i]||'').replace(/[&<>"']/g,'')}">`).join('');readSetup()}
@@ -644,7 +658,7 @@ renderFit();
 async function wakeOn(){try{if(navigator.wakeLock)wl=await navigator.wakeLock.request('screen')}catch(e){}}
 function wakeOff(){try{if(wl)wl.release()}catch(e){}wl=null}
 function recMime(){if(!window.MediaRecorder)return null;for(const m of['video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'])if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))return m;return''}
-function startRec(){readSetup();setup.fit=fitMode;$$('.dkb.done').forEach(b=>b.classList.remove('done'));events=[];setup.hole=[];setup.oh={};who='hero';renderWho();renderHole();rawBlob=null;chunks=[];
+function startRec(){readSetup();setup.fit=fitMode;setup.seats=[...normSeats()];setup.btn=seatCfg.btn;$$('.dkb.done').forEach(b=>b.classList.remove('done'));events=[];setup.hole=[];setup.oh={};{const S=setup.seats,P=posOf(S,setup.btn);who=S[(S.indexOf(P.bb)+1)%S.length]}renderWho();renderHole();rawBlob=null;chunks=[];
  if(fileMode){bgVideo.currentTime=0;bgVideo.play().catch(()=>{});t0=performance.now();recording=true}
  else{const m=recMime();if(m===null){toast('このブラウザは録画に対応していません');return}
   try{recorder=new MediaRecorder(camStream,m?{mimeType:m,videoBitsPerSecond:8e6}:undefined)}catch(e){recorder=new MediaRecorder(camStream)}
@@ -655,7 +669,7 @@ function stopRec(){if(!recording)return;duration=elapsed();recording=false;clear
  if(fileMode){bgVideo.pause();rawBlob=fileBlob;finishTake()}
  else if(recorder){const r=recorder;r.onstop=()=>{rawBlob=new Blob(chunks,{type:(r.mimeType||'video/mp4').split(';')[0]});finishTake()};r.stop();recorder=null}
  setRecBtn()}
-function finishTake(){prepEdit();saveTake();go('edit');toast('撮影を保存しました。編集して書き出してください')}
+function finishTake(){prepEdit();saveTake();go('edit');const S=normSeats();seatCfg.btn=S[(S.indexOf(setup.btn)+1)%S.length];saveSeats();renderSeats();toast('撮影を保存しました。次のハンドに向けてボタンを1つ進めました')}
 $('#recBtn').onclick=()=>recording?stopRec():startRec();
 function endCountdown(sec){let left=sec;const upd=()=>$('#endTxt').textContent=`結果を記録しました。${left}秒後に撮影を終了します。`;upd();$('#endBar').style.display='block';clearInterval(endTimer);
  endTimer=setInterval(()=>{left--;if(left<=0){clearInterval(endTimer);stopRec()}else upd()},1000)}
@@ -668,9 +682,10 @@ $('#bgFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(camStream){c
  camReady('動画ファイルを撮影の代わりに使います（'+f.name+'）。「撮影を開始」で頭から再生され、実際の撮影と同じように入力できます。')};
 
 let who='hero';
-function seats(){return['hero',...(setup.opps||[]).map(o=>o.id)]}
+function seats(){const ids=['hero',...(setup.opps||[]).map(o=>o.id)];return setup.seats&&setup.seats.length===ids.length?setup.seats:ids}
+const posLabel=id=>setup.seats?posTags(id,setup.seats,setup.btn).join('/'):'';
 function renderWho(){const el=$('#whoBar');if(!el)return;const st=stateAt(events,elapsed());
- el.innerHTML=seats().map(id=>`<button data-w="${id}" class="${id===who?'on':''} ${st.folded.has(id)?'fold':''}">${id==='hero'?'自分':nameOf(id).replace(/[&<>"']/g,'')}</button>`).join('');
+ el.innerHTML=seats().map(id=>`<button data-w="${id}" class="${id===who?'on':''} ${st.folded.has(id)?'fold':''}">${id==='hero'?'自分':nameOf(id).replace(/[&<>"']/g,'')}${setup.seats?posTags(id,setup.seats,setup.btn).map(t=>`<b class="pb ${t.toLowerCase()}">${t}</b>`).join(''):''}</button>`).join('');
  const on=el.querySelector('.on');if(on)on.scrollIntoView({inline:'nearest',block:'nearest'})}
 $('#whoBar').onclick=e=>{const b=e.target.closest('button');if(!b)return;who=b.dataset.w;renderWho()};
 function nextWho(){const st=stateAt(events,elapsed()),ss=seats();let i=ss.indexOf(who);for(let k=1;k<=ss.length;k++){const c=ss[(i+k)%ss.length];if(!st.folded.has(c)){who=c;break}}renderWho()}
@@ -707,7 +722,7 @@ const STN={flop:'フロップ',turn:'ターン',river:'リバー'};
 const used=()=>new Set([...(setup.hole||[]),...Object.values(setup.oh||{}).flat(),...events.filter(e=>e.type==='street').flatMap(e=>e.cards||[])].filter(known));
 $$('[data-st]').forEach(b=>b.onclick=()=>{const st=b.dataset.st,n=st==='flop'?3:1;
  if(events.some(e=>e.type==='street'&&e.st===st)){toast('すでに入力済みです');return}
- const ev={t:elapsed(),type:'street',st,cards:Array(n).fill('??')};events.push(ev);b.classList.add('done');setTimeout(()=>{const f=stateAt(events,elapsed()).folded;who=seats().find(x=>!f.has(x))||'hero';renderWho()},0);
+ const ev={t:elapsed(),type:'street',st,cards:Array(n).fill('??')};events.push(ev);b.classList.add('done');setTimeout(()=>{const f=stateAt(events,elapsed()).folded,S=seats(),bi=Math.max(0,S.indexOf(setup.btn));who='hero';for(let k=1;k<=S.length;k++){const c=S[(bi+k)%S.length];if(!f.has(c)){who=c;break}}renderWho()},0);
  openPicker(n,STN[st],cards=>{if(cards){ev.cards=cards;toast('カードを表示しました')}else toast('カードは撮影後に入力できます')},[],true)});
 function miniCard(cd){if(!known(cd))return '<span class="mc back">?</span>';const col=SUITCOL(theme,cd[1]);return `<span class="mc" style="color:${col}">${rkTxt(cd[0])}<svg width="14" height="14" viewBox="-10 -10 20 20">${suitSvg(cd[1],col)}</svg></span>`}
 function suitSvg(s,col){const p={h:'M0 4.5C-6 0-5.5-5.2 0-2C5.5-5.2 6 0 0 4.5Z',d:'M0-5L3.8 0 0 5-3.8 0Z',s:'M0-5C6-.2 5 4.2 0 1.6-5 4.2-6-.2 0-5ZM0 .5L1.7 5H-1.7Z',c:'M0-4.3A2.1 2.1 0 1 1 0-.1 2.1 2.1 0 1 1 0-4.3ZM-2.3-1.5A2.1 2.1 0 1 1-2.3 2.7 2.1 2.1 0 1 1-2.3-1.5ZM2.3-1.5A2.1 2.1 0 1 1 2.3 2.7 2.1 2.1 0 1 1 2.3-1.5ZM0 0L1.6 5H-1.6Z'}[s];return `<path d="${p}" fill="${col}"/>`}
@@ -748,7 +763,7 @@ const SAMPLE=[[2,'act','hero','raise',600],[3.3,'act','villain','call'],[5,'stre
 const toEv=s=>s[1]==='reveal'?{t:s[0],type:'reveal'}:s[1]==='view'?{t:s[0],type:'view',view:s[2]}:s[1]==='street'?{t:s[0],type:'street',st:s[2],cards:s[3]}:s[1]==='res'?{t:s[0],type:'res',win:s[2]}:{t:s[0],type:'act',who:s[2],act:s[3],amount:s[4]||0};
 /* ---------- 編集 ---------- */
 const ecv=$('#ecv'),ecx=ecv.getContext('2d');let eVideo=null,eReady=false,ePlaying=false,eStart=0,eT=0;
-function prepEdit(){eReady=true;setTimeout(()=>{renderThink();renderVoice()},0);renderCards();$('#takeInfo').textContent=`撮影 ${duration.toFixed(1)}秒・相手${(setup.opps||[]).length}人`;$('#editEmpty').style.display='none';$('#editBody').style.display='block';$('#hook2').value=setup.hook;
+function prepEdit(){eReady=true;setTimeout(()=>{try{renderEBtn()}catch(e){}},0);setTimeout(()=>{renderThink();renderVoice()},0);renderCards();$('#takeInfo').textContent=`撮影 ${duration.toFixed(1)}秒・相手${(setup.opps||[]).length}人`;$('#editEmpty').style.display='none';$('#editBody').style.display='block';$('#hook2').value=setup.hook;
  if(eVideo){URL.revokeObjectURL(eVideo.src);eVideo=null}
  if(rawBlob){eVideo=document.createElement('video');eVideo.src=URL.createObjectURL(rawBlob);eVideo.muted=true;eVideo.playsInline=true;eVideo.preload='auto'}
  $('#scrub').max=duration.toFixed(1);eT=0;renderEv()}
@@ -992,6 +1007,40 @@ let tTimer;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add
 
 let saved='neon';
 applyTheme(THEMES.find(t=>t.id===saved)||THEMES[0]);renderHole();readSetup();setRecBtn();renderPlat();renderTags();renderPostVids();renderUnit();renderExpTypes();loop();
+/* ---------- 席の配置・ディーラーボタン・ブラインド ---------- */
+let seatCfg={order:[],btn:'hero'};try{const v=JSON.parse(localStorage.getItem('hc_seats'));if(v&&v.order)seatCfg=v}catch(e){}
+const saveSeats=()=>{try{localStorage.setItem('hc_seats',JSON.stringify(seatCfg))}catch(e){}};
+function cfgIds(){const n=+$('#oppN').value||1;return['hero',...Array.from({length:n},(_,i)=>'v'+(i+1))]}
+function normSeats(){const ids=cfgIds();seatCfg.order=seatCfg.order.filter(x=>ids.includes(x));ids.forEach(x=>{if(!seatCfg.order.includes(x))seatCfg.order.push(x)});if(!seatCfg.order.includes(seatCfg.btn))seatCfg.btn=seatCfg.order[0];return seatCfg.order}
+function blindAmts(sb){const p=String((sb||setup).blind||'').split('/').map(x=>+x||0);return[p.length>1?p[0]:Math.round((p[0]||0)/2),p.length>1?p[1]:p[0]||0]}
+function posOf(S,btn){S=S||[];const n=S.length;let bi=S.indexOf(btn);if(bi<0)bi=0;if(n<2)return{btn:S[0],sb:S[0],bb:S[0]};
+ return n===2?{btn:S[bi],sb:S[bi],bb:S[(bi+1)%2]}:{btn:S[bi],sb:S[(bi+1)%n],bb:S[(bi+2)%n]}}
+function posTags(id,S,btn){const P=posOf(S,btn),t=[];if(P.btn===id)t.push('D');if(P.sb===id)t.push('SB');if(P.bb===id)t.push('BB');return t}
+const cfgName=id=>id==='hero'?($('#pName').value.trim()||'自分'):(($('#on'+id.slice(1))||{}).value||'').trim()||('相手'+id.slice(1));
+const escH=x=>String(x).replace(/[&<>"']/g,'');
+function renderSeats(){const S=normSeats(),n=S.length,P=posOf(S,seatCfg.btn);
+ const w=320,h=200,cx=w/2,cy=h/2,rx=118,ry=66;
+ let svg=`<svg viewBox="0 0 ${w} ${h}" class="tbl"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#174a31" stroke="#21e6ff" stroke-width="3"/><ellipse cx="${cx}" cy="${cy}" rx="${rx-14}" ry="${ry-12}" fill="none" stroke="rgba(255,255,255,.15)"/>`;
+ S.forEach((id,i)=>{const a=Math.PI/2+i*2*Math.PI/n,x=cx+Math.cos(a)*(rx+18),y=cy+Math.sin(a)*(ry+16),me=id==='hero',nm=escH(cfgName(id));
+  svg+=`<g data-seat="${id}" style="cursor:pointer"><rect x="${x-30}" y="${y-13}" width="60" height="26" rx="13" fill="${me?'#21e6ff':'#141426'}" stroke="${me?'#21e6ff':'#3a3a55'}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="800" fill="${me?'#05040c':'#fff'}">${nm.length>5?nm.slice(0,5)+'…':nm}</text>`;
+  const tags=[];if(P.btn===id)tags.push(['D','#fff','#111']);if(P.sb===id)tags.push(['SB','#d8b45a','#111']);if(P.bb===id)tags.push(['BB','#ff2fa8','#fff']);
+  const ix=cx+Math.cos(a)*(rx-26),iy=cy+Math.sin(a)*(ry-20);tags.forEach((tg,k)=>{const ox=ix+(k-(tags.length-1)/2)*24;svg+=`<circle cx="${ox}" cy="${iy}" r="10" fill="${tg[1]}" stroke="#111"/><text x="${ox}" y="${iy+3.5}" text-anchor="middle" font-size="${tg[0].length>1?8:10}" font-weight="900" fill="${tg[2]}">${tg[0]}</text>`});
+  svg+='</g>'});
+ svg+='</svg>';
+ $('#seatTbl').innerHTML=svg;
+ $('#seatList').innerHTML=S.map((id,i)=>`<div class="st"><span class="sn">${i+1}</span><span>${escH(cfgName(id))}${posTags(id,S,seatCfg.btn).map(t=>`<b class="pb ${t.toLowerCase()}">${t}</b>`).join('')}</span><button class="btn sm" data-up="${i}" ${i?'':'disabled'} aria-label="上へ">上へ</button><button class="btn sm" data-dn="${i}" ${i<n-1?'':'disabled'} aria-label="下へ">下へ</button></div>`).join('');
+ const [sa,ba]=blindAmts({blind:$('#pBlind').value});$('#blindInfo').textContent=`SB ${escH(cfgName(P.sb))}（${fmt(sa)}）・BB ${escH(cfgName(P.bb))}（${fmt(ba)}）が最初からポットに入ります。プリフロップは${escH(cfgName(S[(S.indexOf(P.bb)+1)%n]))}から。`}
+$('#seatTbl').onclick=e=>{const g=e.target.closest('[data-seat]');if(!g)return;seatCfg.btn=g.dataset.seat;saveSeats();renderSeats()};
+$('#seatList').onclick=e=>{const u=e.target.closest('[data-up]'),d=e.target.closest('[data-dn]');const S=seatCfg.order;
+ if(u){const i=+u.dataset.up;[S[i-1],S[i]]=[S[i],S[i-1]]}else if(d){const i=+d.dataset.dn;[S[i+1],S[i]]=[S[i],S[i+1]]}else return;saveSeats();renderSeats()};
+$('#btnNext').onclick=()=>{const S=normSeats();seatCfg.btn=S[(S.indexOf(seatCfg.btn)+1)%S.length];saveSeats();renderSeats();toast('ボタンを1つ進めました')};
+['#oppN','#pName','#pBlind'].forEach(s=>$(s).addEventListener('change',renderSeats));$('#oppNames').addEventListener('input',renderSeats);$('#pName').addEventListener('input',renderSeats);
+renderSeats();
+
+function renderEBtn(){const el=$('#eBtn');if(!el||!setup.seats)return;el.innerHTML=setup.seats.map(id=>`<option value="${id}" ${id===setup.btn?'selected':''}>${escH(nameOf(id))}</option>`).join('');
+ const P=posOf(setup.seats,setup.btn),[sa,ba]=blindAmts();$('#eBtnInfo').textContent=`SB ${nameOf(P.sb)}（${fmt(sa)}）・BB ${nameOf(P.bb)}（${fmt(ba)}）。撮影時の設定が間違っていたら変更してください。ポットとチップ数が計算し直されます。`}
+$('#eBtn').onchange=e=>{setup.btn=e.target.value;renderEBtn();renderEv();saveTake()};
+
 /* ---------- 効果音（アプリ内で合成） ---------- */
 let actx=null;
 function getActx(){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume()}catch(e){}return actx}
