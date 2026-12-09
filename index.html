@@ -36,7 +36,7 @@ button{cursor:pointer}
 .themes button.on{background:var(--accent);color:#111;border-color:var(--accent);font-weight:700}
 </style>
 <header class="top">
-  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="2" width="13" height="17" rx="2.5" fill="var(--accent)"/><path d="M14.5 7.5c-1.8 1.6-3 2.7-3 4a1.6 1.6 0 0 0 3 .8 1.6 1.6 0 0 0 3-.8c0-1.3-1.2-2.4-3-4z" fill="#111"/></svg>HandCut<small id="verTag">v1.0</small></div>
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="2" width="13" height="17" rx="2.5" fill="var(--accent)"/><path d="M14.5 7.5c-1.8 1.6-3 2.7-3 4a1.6 1.6 0 0 0 3 .8 1.6 1.6 0 0 0 3-.8c0-1.3-1.2-2.4-3-4z" fill="#111"/></svg>HandCut<small id="verTag">v1.1</small></div>
   <div class="themes" id="themeBar" style="display:none"></div>
 </header>
 
@@ -60,6 +60,25 @@ main{max-width:520px;margin:0 auto;padding:12px 12px 96px}
 .mh{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:start}.mh canvas{width:108px;aspect-ratio:9/16;border-radius:10px;background:#000}
 .mhl{font:800 34px/1.1 "Arial Black",Arial,sans-serif;color:#ff2fa8;text-shadow:0 0 14px rgba(255,47,168,.6)}
 #mh1,#mh2{width:auto;flex:1}
+.dock{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(9,9,18,.97);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));flex-direction:column;gap:6px}
+body.recmode .dock{display:flex}body.recmode .nav,body.recmode .top,body.recmode #flipRow,body.recmode #bgNote,body.recmode #s-rec>.card:not(#endBar){display:none!important}
+body.recmode main{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:440px}
+body.recmode .stage{width:min(100%,calc((100dvh - 500px)*9/16));min-width:150px}
+body.recmode #recBtn{min-height:44px}
+.dk4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.dk3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.dkb{min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);font-weight:700;font-size:15px;padding:0 4px}
+.dkb.pri{background:var(--accent);color:#111;border-color:var(--accent)}.dkb.win{background:#ff2fa8;border-color:#ff2fa8;color:#fff}.dkb.lose{background:#3a3a50}
+.dkb:active,.amt button:active,.who button:active{transform:scale(.96)}.dkb.done{opacity:.4}
+.who{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.who::-webkit-scrollbar{display:none}
+.who button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:14px;font-weight:700;white-space:nowrap}
+.who button.on{background:#21e6ff;color:#05040c;border-color:#21e6ff}.who button.fold{opacity:.35;text-decoration:line-through}
+.amt{display:grid;grid-template-columns:1.5fr repeat(6,minmax(0,1fr));gap:4px}
+.amt input{font-size:18px;font-weight:800;text-align:right;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 8px;min-height:46px;color:var(--ink);width:100%}
+.amt button{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:12px;font-weight:700;padding:0}
+.vpop{display:none;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.vpop.on{display:grid}.vpop button{min-height:44px;border-radius:10px;border:1px solid #ff2fa8;background:var(--panel);font-size:11px;font-weight:700;padding:0 2px}
+.onames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.crow{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.crow:first-child{border-top:0}.crow .ops{display:flex;gap:4px}
+.mc.back{background:repeating-linear-gradient(45deg,#ff2fa8 0 4px,#7a1450 4px 8px);border-color:#ff2fa8;color:#fff}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .big{width:100%;min-height:54px;font-size:16px}
@@ -82,47 +101,20 @@ input.t,select.t,textarea.t{width:100%;background:var(--bg);border:1px solid var
     <button class="btn pri big" id="camBtn" style="flex:1">カメラを起動</button>
     <button class="btn dan big" id="recBtn" style="flex:2;display:none"></button>
   </div>
-  <div class="row" style="margin-top:8px">
+  <div class="row" id="flipRow" style="margin-top:8px">
     <button class="btn sm" id="flipBtn" style="flex:1" disabled>前後カメラ切替</button>
     <label class="btn sm" style="flex:1">動画ファイルで試す<input type="file" accept="video/*" id="bgFile" hidden></label>
   </div>
-  <p class="hint" id="bgNote">カメラを起動すると、映像の上にボード・チップ数・ベット額が重なった状態でプレビューされます。撮影中は画面がスリープしません。</p>
+  <p class="hint" id="bgNote">カメラを起動すると、映像の上にボード・チップ数・ベット額が重なった状態でプレビューされます。撮影中は画面がスリープしません。カードは撮影後にまとめて入力してもかまいません。</p>
   <div id="endBar" class="card" style="display:none;border-color:var(--accent)"><div class="row"><span style="flex:1;font-size:14px" id="endTxt"></span><button class="btn sm" id="endCancel">撮影を続ける</button><button class="btn sm dan" id="endNow">今すぐ終了</button></div></div>
 
-  <div class="card">
-    <h3>視点（押した時点から映像がその場所にアップします）</h3>
-    <button class="btn pri big" id="revealBtn">ハンド公開（手札を入力してアップ）</button>
-    <div class="vw" style="margin-top:6px"><button class="btn sm" data-view="full">全体</button><button class="btn sm" data-view="hand">自分のハンド</button><button class="btn sm" data-view="board">テーブル中央</button><button class="btn sm" data-view="chips">自分のチップ</button><button class="btn sm" data-view="opp">相手側</button></div>
-    <p class="hint">手札を見る瞬間に押してください。押した時刻で動画がアップになり、そのあとカードを選びます（撮影は止まりません）。</p>
-  </div>
-  <div class="card">
-    <h3>ストリート（タップした時刻にカードが表示されます）</h3>
-    <div class="grid3">
-      <button class="btn" data-st="flop">フロップ 3枚</button>
-      <button class="btn" data-st="turn">ターン 1枚</button>
-      <button class="btn" data-st="river">リバー 1枚</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>アクション</h3>
-    <div class="seg" id="whoSeg"><button data-w="hero" class="on">自分</button><button data-w="villain">相手</button></div>
-    <div class="row" style="margin-top:8px">
-      <input class="t" id="amt" type="number" inputmode="numeric" min="0" step="100" value="0" style="flex:1">
-    </div>
-    <div class="grid4" style="margin-top:6px">
-      <button class="btn sm" data-add="100">+100</button><button class="btn sm" data-add="500">+500</button>
-      <button class="btn sm" data-add="1000">+1,000</button><button class="btn sm" data-add="0">クリア</button>
-      <button class="btn sm" data-pp="0.33">1/3ポット</button><button class="btn sm" data-pp="0.5">1/2ポット</button>
-      <button class="btn sm" data-pp="0.75">3/4ポット</button><button class="btn sm" data-pp="1">ポット</button>
-    </div>
-    <div class="grid3" style="margin-top:8px">
-      <button class="btn" data-act="check">チェック</button><button class="btn" data-act="call">コール</button><button class="btn" data-act="bet">ベット</button>
-      <button class="btn" data-act="raise">レイズ</button><button class="btn" data-act="allin">オールイン</button><button class="btn" data-act="fold">フォールド</button>
-    </div>
-    <div class="grid3" style="margin-top:6px">
-      <button class="btn pri" data-res="win">勝ち</button><button class="btn" data-res="lose">負け</button><button class="btn" id="undoBtn">1つ戻す</button>
-    </div>
+  <div class="dock" id="dock">
+    <div class="dk4"><button class="dkb pri" id="revealBtn">ハンド公開</button><button class="dkb" data-st="flop">フロップ</button><button class="dkb" data-st="turn">ターン</button><button class="dkb" data-st="river">リバー</button></div>
+    <div class="who" id="whoBar"></div>
+    <div class="amt"><input id="amt" type="number" inputmode="numeric" min="0" step="100" placeholder="金額"><button data-add="100">+100</button><button data-add="500">+500</button><button data-add="1000">+1000</button><button data-pp="0.5">1/2P</button><button data-pp="1">ポット</button><button data-add="0">クリア</button></div>
+    <div class="dk3"><button class="dkb" data-act="check">チェック</button><button class="dkb" data-act="call">コール</button><button class="dkb" data-act="bet">ベット</button><button class="dkb" data-act="raise">レイズ</button><button class="dkb" data-act="allin">オールイン</button><button class="dkb" data-act="fold">フォールド</button></div>
+    <div class="dk4"><button class="dkb win" data-res="win">勝ち</button><button class="dkb lose" data-res="lose">負け</button><button class="dkb" id="viewBtn">視点</button><button class="dkb" id="undoBtn">1つ戻す</button></div>
+    <div class="vpop" id="vpop"><button data-view="full">全体</button><button data-view="hand">自分のハンド</button><button data-view="board">テーブル中央</button><button data-view="chips">自分のチップ</button><button data-view="opp">相手側</button></div>
   </div>
 
   <div class="card">
@@ -143,8 +135,10 @@ input.t,select.t,textarea.t{width:100%;background:var(--bg);border:1px solid var
     </div>
     <div class="row" style="margin-top:8px">
       <div style="flex:1"><label class="f">開始時のチップ数</label><input class="t" id="pStack" type="number" inputmode="numeric" value="25000"></div>
-      <div style="flex:1"><label class="f">相手の名前</label><input class="t" id="vName" value="VILLAIN"></div>
+      <div style="flex:1"><label class="f">相手の人数</label><select class="t" id="oppN"><option value="1">1人</option><option value="2">2人</option><option value="3">3人</option><option value="4">4人</option><option value="5">5人</option><option value="6">6人</option><option value="7">7人</option><option value="8">8人</option><option value="9">9人</option><option value="10">10人</option></select></div>
     </div>
+    <label class="f" style="margin-top:8px">相手の名前（動画に表示されます）</label>
+    <div class="onames" id="oppNames"></div>
     <label class="f" style="margin-top:8px">タイトルテロップ（冒頭のつかみ。撮影後に変更できます）</label>
     <input class="t" id="hook" value="">
   </div>
@@ -166,6 +160,7 @@ input.t,select.t,textarea.t{width:100%;background:var(--bg);border:1px solid var
 <section class="scr" id="s-edit">
   <div id="editEmpty" class="empty card">まだ撮影データがありません。撮影画面で撮影すると、ここで編集できます。</div>
   <div id="editBody" style="display:none">
+    <div class="row" style="margin-bottom:10px"><span style="flex:1;font-size:13px;color:var(--sub)" id="takeInfo"></span><button class="btn sm dan" id="ngBtn">NG（この撮影を削除）</button></div>
     <div class="stage"><canvas id="ecv" width="540" height="960"></canvas></div>
     <div class="row" style="margin-top:10px">
       <button class="btn pri" id="playBtn" style="min-width:90px">再生</button>
@@ -177,11 +172,8 @@ input.t,select.t,textarea.t{width:100%;background:var(--bg);border:1px solid var
     <div class="card"><h3>視点の追加（再生位置から切り替え）</h3>
       <div class="row"><select class="t" id="addView" style="flex:1"><option value="full">全体</option><option value="hand">自分のハンド</option><option value="board">テーブル中央</option><option value="chips">自分のチップ</option><option value="opp">相手側</option><option value="reveal">ハンド公開（約3秒アップして戻る）</option></select><button class="btn pri" id="addViewBtn">追加</button></div></div>
     <div class="card"><h3>表示タイミングの調整</h3><div id="evList"></div></div>
-    <div class="card"><h3>ハンド</h3>
-      <label class="f">自分のハンド</label>
-      <div class="row"><div class="mini" id="holeView"></div><button class="btn sm" id="holeBtn">変更</button></div>
-      <label class="f" style="margin-top:8px">相手のハンド（ショーダウンで分かった場合。勝率表示・答え合わせに使います）</label>
-      <div class="row"><div class="mini" id="vholeView"></div><button class="btn sm" id="vholeBtn">入力</button><button class="btn sm" id="vholeClr">なし</button></div></div>
+    <div class="card"><h3>カードの入力（撮影中に入れなかった分はここで）</h3><div id="cardRows"></div>
+      <p class="hint">相手のハンドはショーダウンで分かった人だけ入力してください。勝率表示と答え合わせに使います。</p></div>
     <div class="card"><h3>テロップ・字幕</h3>
       <label class="f">タイトルテロップ</label><input class="t" id="hook2">
       <div class="row" style="margin-top:8px"><label class="f" style="margin:0">ベット額の表示</label>
@@ -304,7 +296,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 4px;b
   <div class="mini" id="pkSel" style="margin-bottom:10px;min-height:42px"></div>
   <div class="suits" id="pkSuits"></div>
   <div class="ranks" id="pkRanks"></div>
-  <div class="row" style="margin-top:12px"><button class="btn" id="pkCancel" style="flex:1">キャンセル</button><button class="btn pri" id="pkOk" style="flex:2" disabled>決定</button></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="pkCancel" style="flex:1">キャンセル</button><button class="btn" id="pkLater" style="flex:1">あとで入力</button><button class="btn pri" id="pkOk" style="flex:2" disabled>決定</button></div>
 </div></div>
 
 <div class="modal" id="viewer"><div class="sheet" style="text-align:center">
@@ -312,6 +304,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 4px;b
   <canvas id="vwCv" width="540" height="960" style="width:min(100%,300px);aspect-ratio:9/16;border-radius:14px;background:#000"></canvas>
   <div class="row" style="margin-top:10px"><button class="btn" id="vwClose" style="flex:1">閉じる</button><button class="btn pri" id="vwSel" style="flex:2"></button></div>
 </div></div>
+<div class="modal" id="ngModal"><div class="sheet"><h4>この撮影をNGにして削除しますか？</h4>
+  <p class="hint" style="font-size:14px">撮影した動画と入力した内容がすべて消えます。iPhoneに保存済みの動画は消えません。元に戻せません。</p>
+  <div class="row" style="margin-top:12px"><button class="btn" id="ngCancel" style="flex:1">キャンセル</button><button class="btn dan" id="ngOk" style="flex:1">削除する</button></div></div></div>
 <!-- 下部ナビ -->
 <style>
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
@@ -320,6 +315,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 4px;b
 .nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#000c;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;z-index:60;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1}
+body.recmode .toast{bottom:auto;top:calc(12px + env(safe-area-inset-top))}
 </style>
 <nav class="nav" id="nav" style="grid-template-columns:repeat(3,minmax(0,1fr))">
   <button data-s="rec" class="on"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>撮影</button>
@@ -376,6 +372,7 @@ function suit(c,s,x,y,z,col){c.fillStyle=col;c.beginPath();
  else{[[0,-.22],[-.23,.06],[.23,.06]].forEach(([a,b])=>{c.beginPath();c.arc(x+a*z,y+b*z,z*.21,0,7);c.fill()});
   c.beginPath();c.moveTo(x,y);c.lineTo(x+z*.16,y+z*.5);c.lineTo(x-z*.16,y+z*.5);c.closePath();c.fill()}}
 function cardDraw(c,cd,x,y,w,h,t,p=1,rot=0){
+ if(!known(cd))p=0;
  // p: 0→1 めくりアニメーション
  const sx=p<.5?1-p*2:p*2-1,face=p>=.5;
  c.save();c.translate(x+w/2,y+h/2);c.rotate(rot);c.scale(Math.max(sx,.02),1);c.translate(-w/2,-h/2);
@@ -411,20 +408,24 @@ function drawBg(c,t,now,video,cam){
 }
 
 /* ---------- ハンドの状態をタイムラインから計算 ---------- */
-let setup={name:'HIRO',vname:'VILLAIN',blind:'100/200',stack:25000,hole:['As','Ks'],vhole:['2h','2d'],hook:''};
+let setup={name:'HIRO',blind:'100/200',stack:25000,hole:['As','Ks'],opps:[{id:'v1',name:'相手1'}],oh:{v1:['2h','2d']},hook:''};
+const normWho=w=>w==='villain'?'v1':w;
+function nameOf(id){id=normWho(id);if(id==='hero')return setup.name||'YOU';const o=(setup.opps||[]).find(o=>o.id===id);return o?o.name:'相手'}
+const known=c=>c&&c[0]!=='?';
 let unit='chip';
 function stateAt(evs,t){
- const st={stack:setup.stack,pot:0,street:'PREFLOP',board:[],act:null,res:null,heroS:0,vilS:0,hasRev:evs.some(e=>e.type==='reveal'),revT:null};
+ const st={stack:setup.stack,pot:0,street:'PREFLOP',board:[],act:null,res:null,ps:{},maxS:0,folded:new Set(),hasRev:evs.some(e=>e.type==='reveal'),revT:null};
  const sorted=[...evs].sort((a,b)=>a.t-b.t);
  for(const e of sorted){if(e.t>t)break;
   if(e.type==='reveal'){if(st.revT==null)st.revT=e.t}
-  else if(e.type==='street'){st.street=e.st.toUpperCase();e.cards.forEach((cd,i)=>st.board.push({cd,t:e.t+i*.18}));st.heroS=0;st.vilS=0;st.act=null}
-  else if(e.type==='act'){let a=e.amount||0;
-   if(e.act==='call')a=e.who==='hero'?Math.max(0,st.vilS-st.heroS):Math.max(0,st.heroS-st.vilS);
-   if(e.act==='allin'&&e.who==='hero')a=st.stack;
+  else if(e.type==='street'){st.street=e.st.toUpperCase();const n=e.st==='flop'?3:1;for(let i=0;i<n;i++)st.board.push({cd:(e.cards||[])[i]||'??',t:e.t+i*.18});st.ps={};st.maxS=0;st.act=null}
+  else if(e.type==='act'){const id=normWho(e.who);let a=e.amount||0,cur=st.ps[id]||0;
+   if(e.act==='call')a=Math.max(0,st.maxS-cur);
+   if(e.act==='allin'&&id==='hero')a=st.stack;
    if(e.act==='check'||e.act==='fold')a=0;
-   if(e.who==='hero'){a=Math.min(a,st.stack);st.stack-=a;st.heroS+=a}else st.vilS+=a;
-   st.pot+=a;st.act={who:e.who,act:e.act,amount:a,t:e.t}}
+   if(e.act==='fold')st.folded.add(id);
+   if(id==='hero'){a=Math.min(a,st.stack);st.stack-=a}
+   st.ps[id]=cur+a;st.maxS=Math.max(st.maxS,st.ps[id]);st.pot+=a;st.act={who:id,act:e.act,amount:a,t:e.t}}
   else if(e.type==='res'){const won=st.pot;if(e.win)st.stack+=won;st.res={win:e.win,amount:won,t:e.t};st.pot=0}}
  return st}
 const bb=()=>{const p=String(setup.blind).split('/');return +p[1]||+p[0]||1};
@@ -471,7 +472,8 @@ function overlay(c,t,st,now,hook,o={}){
   txt(c,name,32,H-140,26,'#fff','left',800,t.font,8);txt(c,money(st.stack),32,H-104,34,'#fff','left',800,t.font,8)}
  else{const hy={classic:H-325,neon:H-320,gold:H-325,pop:H-335}[L];
   const hp=st.hasRev?(st.revT==null?0:Math.min(1,Math.max(0,(now-st.revT)/.45))):1;
-  if(o.split||o.real)setup.hole.forEach((cd,i)=>cardDraw(c,cd,34+i*56,H-245,52,74,t,hp,(i-.5)*.1));else setup.hole.forEach((cd,i)=>cardDraw(c,cd,W/2-82+i*84,hy,78,110,t,hp,(i-.5)*.12));
+  const HH=setup.hole.length===2?setup.hole:(st.revT!=null?['??','??']:[]);
+  if(o.split||o.real)HH.forEach((cd,i)=>cardDraw(c,cd,34+i*56,H-245,52,74,t,hp,(i-.5)*.1));else HH.forEach((cd,i)=>cardDraw(c,cd,W/2-82+i*84,hy,78,110,t,hp,(i-.5)*.12));
   const py=H-150,ph=86;
   if(L==='pop'){c.save();c.translate(W/2,py+ph/2);c.rotate(.015);rr(c,-W/2+24,-ph/2,W-48,ph,14);c.fillStyle=t.panelBg;c.fill();c.lineWidth=5;c.strokeStyle='#111';c.stroke();c.restore();
    txt(c,name,48,py+ph/2,30,'#111','left',800,t.font);txt(c,money(st.stack),W-48,py+ph/2,40,'#111','right',800,t.font)}
@@ -482,7 +484,7 @@ function overlay(c,t,st,now,hook,o={}){
    txt(c,'NLH '+setup.blind,W/2,py-18,15,'rgba(255,255,255,.75)','center',700,t.font,6)}}
  // 直近のアクション
  if(st.act&&now-st.act.t<2.6&&!st.res){const a=st.act,k=ease((now-a.t)/.3),alpha=Math.min(1,(2.6-(now-a.t))/.4);
-  const who=a.who==='hero'?name:(setup.vname||'VILLAIN');const label=ACT[a.act]+(a.amount&&a.act!=='call'?'  '+money(a.amount):a.act==='call'&&a.amount?'  '+money(a.amount):'');
+  const who=nameOf(a.who);const label=ACT[a.act]+(a.amount&&a.act!=='call'?'  '+money(a.amount):a.act==='call'&&a.amount?'  '+money(a.amount):'');
   const ay=o.real?480:L==='cast'?H-250:L==='mini'?by+ch+80:by-90;
   c.save();c.globalAlpha=alpha;c.translate(W/2,ay);c.scale(.6+.4*k,.6+.4*k);
   if(L==='pop'){c.rotate(-.06);const bw=W-90;c.beginPath();for(let i=0;i<28;i++){const an=i/28*Math.PI*2,r=i%2?1:1.18;c.lineTo(Math.cos(an)*bw/2*r*.62,Math.sin(an)*52*r)}c.closePath();c.fillStyle=a.act==='allin'?'#ff4d2e':'#ffd400';c.fill();c.lineWidth=5;c.strokeStyle='#111';c.stroke();
@@ -530,11 +532,17 @@ function loop(){const now=performance.now()/1000;
  drawPreviews();
  requestAnimationFrame(loop)}
 
-function readSetup(){setup={name:$('#pName').value.trim()||'PLAYER',vname:$('#vName').value.trim()||'VILLAIN',blind:$('#pBlind').value.trim()||'100/200',stack:+$('#pStack').value||0,hole:setup.hole,vhole:setup.vhole||[],hook:$('#hook').value.trim()}}
-['#pName','#vName','#pBlind','#pStack','#hook'].forEach(s=>$(s).addEventListener('input',readSetup));
+function readSetup(){const n=+$('#oppN').value||1,opps=[];for(let i=1;i<=n;i++){const el=$('#on'+i);opps.push({id:'v'+i,name:(el&&el.value.trim())||('相手'+i)})}
+ setup={name:$('#pName').value.trim()||'PLAYER',blind:$('#pBlind').value.trim()||'100/200',stack:+$('#pStack').value||0,hole:setup.hole||[],opps,oh:setup.oh||{},hook:$('#hook').value.trim()};
+ try{localStorage.setItem('hc_setup',JSON.stringify({name:setup.name,blind:setup.blind,stack:setup.stack,opps}))}catch(e){}}
+function renderOppNames(names){const n=+$('#oppN').value||1,cur=names||[...$$('#oppNames input')].map(i=>i.value);
+ $('#oppNames').innerHTML=Array.from({length:n},(_,i)=>`<input class="t" id="on${i+1}" placeholder="相手${i+1}" value="${(cur[i]||'').replace(/[&<>"']/g,'')}">`).join('');readSetup()}
+try{const v=JSON.parse(localStorage.getItem('hc_setup'));if(v){$('#pName').value=v.name||'HIRO';$('#pBlind').value=v.blind||'100/200';$('#pStack').value=v.stack||25000;$('#oppN').value=(v.opps||[]).length||1;renderOppNames((v.opps||[]).map(o=>/^相手\d+$/.test(o.name)?'':o.name))}else renderOppNames([])}catch(e){renderOppNames([])}
+$('#oppN').onchange=()=>renderOppNames();$('#oppNames').addEventListener('input',readSetup);
+['#pName','#pBlind','#pStack','#hook'].forEach(s=>$(s).addEventListener('input',readSetup));
 
 function setRecBtn(){$('#recBtn').innerHTML=recording?'<svg width="18" height="18"><rect x="3" y="3" width="12" height="12" rx="2" fill="#fff"/></svg>撮影を終了':'<svg width="18" height="18"><circle cx="9" cy="9" r="7" fill="#fff"/></svg>撮影を開始';$('#recBadge').style.display=recording?'flex':'none';
- $$('[data-st],[data-act],[data-res],#undoBtn,[data-view],#revealBtn').forEach(b=>b.disabled=!recording);$('#holeBtn').disabled=recording;$('#flipBtn').disabled=recording||!camStream;$('#bgFile').disabled=recording}
+ $$('[data-st],[data-act],[data-res],#undoBtn,[data-view],#revealBtn').forEach(b=>b.disabled=!recording);$('#flipBtn').disabled=recording||!camStream;$('#bgFile').disabled=recording;document.body.classList.toggle('recmode',recording);$('#vpop').classList.remove('on');renderWho()}
 function camReady(note){$('#camBtn').style.display='none';$('#recBtn').style.display='';$('#bgNote').textContent=note;setRecBtn()}
 async function startCam(){try{if(camStream)camStream.getTracks().forEach(t=>t.stop());
   camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1080},height:{ideal:1920},frameRate:{ideal:30}},audio:true});
@@ -546,7 +554,7 @@ $('#flipBtn').onclick=()=>{facing=facing==='environment'?'user':'environment';st
 async function wakeOn(){try{if(navigator.wakeLock)wl=await navigator.wakeLock.request('screen')}catch(e){}}
 function wakeOff(){try{if(wl)wl.release()}catch(e){}wl=null}
 function recMime(){if(!window.MediaRecorder)return null;for(const m of['video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'])if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))return m;return''}
-function startRec(){readSetup();events=[];setup.hole=[];setup.vhole=[];renderHole();rawBlob=null;chunks=[];
+function startRec(){readSetup();$$('.dkb.done').forEach(b=>b.classList.remove('done'));events=[];setup.hole=[];setup.oh={};who='hero';renderWho();renderHole();rawBlob=null;chunks=[];
  if(fileMode){bgVideo.currentTime=0;bgVideo.play().catch(()=>{});t0=performance.now();recording=true}
  else{const m=recMime();if(m===null){toast('このブラウザは録画に対応していません');return}
   try{recorder=new MediaRecorder(camStream,m?{mimeType:m,videoBitsPerSecond:8e6}:undefined)}catch(e){recorder=new MediaRecorder(camStream)}
@@ -569,16 +577,22 @@ $('#bgFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(camStream){c
  camReady('動画ファイルを撮影の代わりに使います（'+f.name+'）。「撮影を開始」で頭から再生され、実際の撮影と同じように入力できます。')};
 
 let who='hero';
-$('#whoSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;who=b.dataset.w;$$('#whoSeg button').forEach(x=>x.classList.toggle('on',x===b))};
-$$('[data-add]').forEach(b=>b.onclick=()=>{const v=+b.dataset.add;$('#amt').value=v?(+$('#amt').value||0)+v:0});
+function seats(){return['hero',...(setup.opps||[]).map(o=>o.id)]}
+function renderWho(){const el=$('#whoBar');if(!el)return;const st=stateAt(events,elapsed());
+ el.innerHTML=seats().map(id=>`<button data-w="${id}" class="${id===who?'on':''} ${st.folded.has(id)?'fold':''}">${id==='hero'?'自分':nameOf(id).replace(/[&<>"']/g,'')}</button>`).join('');
+ const on=el.querySelector('.on');if(on)on.scrollIntoView({inline:'nearest',block:'nearest'})}
+$('#whoBar').onclick=e=>{const b=e.target.closest('button');if(!b)return;who=b.dataset.w;renderWho()};
+function nextWho(){const st=stateAt(events,elapsed()),ss=seats();let i=ss.indexOf(who);for(let k=1;k<=ss.length;k++){const c=ss[(i+k)%ss.length];if(!st.folded.has(c)){who=c;break}}renderWho()}
+$('#viewBtn').onclick=()=>$('#vpop').classList.toggle('on');
+$$('[data-add]').forEach(b=>b.onclick=()=>{const v=+b.dataset.add;$('#amt').value=v?(+$('#amt').value||0)+v:''});
 $$('[data-pp]').forEach(b=>b.onclick=()=>{const st=stateAt(events,elapsed());$('#amt').value=Math.round(st.pot*b.dataset.pp/100)*100});
 $$('[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act,amount=+$('#amt').value||0;
- if((a==='bet'||a==='raise'||(a==='allin'&&who==='villain'))&&!amount){toast('金額を入力してください');return}
- events.push({t:elapsed(),type:'act',who,act:a,amount});$('#amt').value=0;toast((who==='hero'?'自分':'相手')+'：'+b.textContent)});
-$('#revealBtn').onclick=()=>{events.push({t:elapsed(),type:'reveal'});openPicker(2,'自分のハンドを選択',cards=>{setup.hole=cards;renderHole();toast(myMatch(cards)?'マイハンです':'ハンドを記録しました')},true)};
-$$('[data-view]').forEach(b=>b.onclick=()=>{events.push({t:elapsed(),type:'view',view:b.dataset.view});toast('視点：'+b.textContent)});
+ if((a==='bet'||a==='raise'||(a==='allin'&&who!=='hero'))&&!amount){toast('金額を入力してください');return}
+ events.push({t:elapsed(),type:'act',who,act:a,amount});$('#amt').value='';toast((who==='hero'?'自分':nameOf(who))+'：'+b.textContent);nextWho()});
+$('#revealBtn').onclick=()=>{events.push({t:elapsed(),type:'reveal'});$('#revealBtn').classList.add('done');openPicker(2,'自分のハンド',cards=>{if(cards){setup.hole=cards;renderHole();toast(myMatch(cards)?'マイハンです':'ハンドを記録しました')}else toast('ハンドは撮影後に入力できます')},setup.hole,true)};
+$$('[data-view]').forEach(b=>b.onclick=()=>{events.push({t:elapsed(),type:'view',view:b.dataset.view});$('#vpop').classList.remove('on');toast('視点：'+b.textContent)});
 $$('[data-res]').forEach(b=>b.onclick=()=>{events.push({t:elapsed(),type:'res',win:b.dataset.res==='win'});endCountdown(8)});
-$('#undoBtn').onclick=()=>{const e=events.pop();toast(e?'直前の入力を取り消しました':'取り消す入力がありません')};
+$('#undoBtn').onclick=()=>{const e=events.pop();if(e&&e.type==='act')who=normWho(e.who);if(e&&e.type==='street')$(`[data-st=${e.st}]`).classList.remove('done');if(e&&e.type==='reveal')$('#revealBtn').classList.remove('done');renderWho();toast(e?'直前の入力を取り消しました':'取り消す入力がありません')};
 /* マイハン */
 let myHand={r1:'Q',r2:'any',s:'any'};try{const v=JSON.parse(localStorage.getItem('hc_myhand'));if(v&&v.r1)myHand=v}catch(e){}
 function myLabel(){const f=x=>x==='any'?'Any':rkTxt(x);return f(myHand.r1)+'-'+f(myHand.r2)+(myHand.s==='s'?'s':myHand.s==='o'?'o':'')}
@@ -595,21 +609,33 @@ function renderMy(){$('#mh1').value=myHand.r1;$('#mh2').value=myHand.r2;$('#mhS'
  const c=$('#mhCv').getContext('2d');drawBg(c,theme,0,null);const ex=myHand.r1+'h',ey=(myHand.r2==='any'?(myHand.r1==='8'?'9':'8'):myHand.r2)+(myHand.s==='s'?'h':'c');
  cardDraw(c,ex,W/2-150,260,140,196,theme,1,-.08);cardDraw(c,ey,W/2+10,260,140,196,theme,1,.08);drawMyHand(c,1.2,{})}
 ['#mh1','#mh2','#mhS'].forEach(id=>$(id).addEventListener('change',()=>{myHand={r1:$('#mh1').value,r2:$('#mh2').value,s:$('#mhS').value};try{localStorage.setItem('hc_myhand',JSON.stringify(myHand))}catch(e){}renderMy()}));
-const used=()=>new Set([...setup.hole,...(setup.vhole||[]),...events.filter(e=>e.type==='street').flatMap(e=>e.cards)]);
+const STN={flop:'フロップ',turn:'ターン',river:'リバー'};
+const used=()=>new Set([...(setup.hole||[]),...Object.values(setup.oh||{}).flat(),...events.filter(e=>e.type==='street').flatMap(e=>e.cards||[])].filter(known));
 $$('[data-st]').forEach(b=>b.onclick=()=>{const st=b.dataset.st,n=st==='flop'?3:1;
  if(events.some(e=>e.type==='street'&&e.st===st)){toast('すでに入力済みです');return}
- const tAt=elapsed();openPicker(n,{flop:'フロップ',turn:'ターン',river:'リバー'}[st]+'を選択',cards=>{events.push({t:tAt,type:'street',st,cards});toast('カードを表示しました')})});
-$('#holeBtn').onclick=()=>openPicker(2,'自分のハンドを選択',cards=>{setup.hole=cards;renderHole()},true);
-function miniCard(cd){const col=SUITCOL(theme,cd[1]);return `<span class="mc" style="color:${col}">${rkTxt(cd[0])}<svg width="14" height="14" viewBox="-10 -10 20 20">${suitSvg(cd[1],col)}</svg></span>`}
+ const ev={t:elapsed(),type:'street',st,cards:Array(n).fill('??')};events.push(ev);b.classList.add('done');setTimeout(()=>{const f=stateAt(events,elapsed()).folded;who=seats().find(x=>!f.has(x))||'hero';renderWho()},0);
+ openPicker(n,STN[st],cards=>{if(cards){ev.cards=cards;toast('カードを表示しました')}else toast('カードは撮影後に入力できます')},[],true)});
+function miniCard(cd){if(!known(cd))return '<span class="mc back">?</span>';const col=SUITCOL(theme,cd[1]);return `<span class="mc" style="color:${col}">${rkTxt(cd[0])}<svg width="14" height="14" viewBox="-10 -10 20 20">${suitSvg(cd[1],col)}</svg></span>`}
 function suitSvg(s,col){const p={h:'M0 4.5C-6 0-5.5-5.2 0-2C5.5-5.2 6 0 0 4.5Z',d:'M0-5L3.8 0 0 5-3.8 0Z',s:'M0-5C6-.2 5 4.2 0 1.6-5 4.2-6-.2 0-5ZM0 .5L1.7 5H-1.7Z',c:'M0-4.3A2.1 2.1 0 1 1 0-.1 2.1 2.1 0 1 1 0-4.3ZM-2.3-1.5A2.1 2.1 0 1 1-2.3 2.7 2.1 2.1 0 1 1-2.3-1.5ZM2.3-1.5A2.1 2.1 0 1 1 2.3 2.7 2.1 2.1 0 1 1 2.3-1.5ZM0 0L1.6 5H-1.6Z'}[s];return `<path d="${p}" fill="${col}"/>`}
-function renderHole(){if($('#mhCv'))setTimeout(renderMy,0);$('#holeView').innerHTML=setup.hole.map(miniCard).join('');$('#vholeView').innerHTML=(setup.vhole||[]).map(miniCard).join('')||'<span class="hint" style="margin:0">未入力</span>'}
-$('#vholeBtn').onclick=()=>openPicker(2,'相手のハンドを選択',cards=>{setup.vhole=cards;renderHole()},'v');
-$('#vholeClr').onclick=()=>{setup.vhole=[];renderHole()};
+function renderHole(){if($('#mhCv'))setTimeout(renderMy,0);renderCards()}
+function renderCards(){const el=$('#cardRows');if(!el)return;const none='<span class="hint" style="margin:0">未入力</span>',esc=x=>String(x).replace(/[&<>"']/g,'');
+ const rows=[`<div class="crow"><span>自分のハンド</span><span class="mini">${(setup.hole||[]).length?setup.hole.map(miniCard).join(''):none}</span><span class="ops"><button class="btn sm" data-c="hero">入力</button></span></div>`];
+ for(const st of['flop','turn','river']){const e=events.find(x=>x.type==='street'&&x.st===st);
+  rows.push(e?`<div class="crow"><span>${STN[st]}<br><small style="color:var(--sub)">${e.t.toFixed(1)}秒</small></span><span class="mini">${e.cards.map(miniCard).join('')}</span><span class="ops"><button class="btn sm" data-c="${st}">入力</button></span></div>`
+   :`<div class="crow"><span>${STN[st]}</span><span class="hint" style="margin:0">撮影中の記録なし</span><span class="ops"><button class="btn sm" data-c="add-${st}">再生位置に追加</button></span></div>`)}
+ for(const o of setup.opps||[]){const h=(setup.oh||{})[o.id]||[];rows.push(`<div class="crow"><span>${esc(o.name)}</span><span class="mini">${h.length?h.map(miniCard).join(''):none}</span><span class="ops"><button class="btn sm" data-c="${o.id}">入力</button>${h.length?`<button class="btn sm" data-c="clr-${o.id}">なし</button>`:''}</span></div>`)}
+ el.innerHTML=rows.join('')}
+$('#cardRows').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;
+ if(c==='hero')openPicker(2,'自分のハンド',cards=>{if(cards){setup.hole=cards;renderHole();saveTake()}},setup.hole);
+ else if(STN[c]){const ev=events.find(x=>x.type==='street'&&x.st===c);openPicker(ev.cards.length,STN[c],cards=>{if(cards){ev.cards=cards;renderCards();renderEv();saveTake()}},ev.cards)}
+ else if(c.startsWith('add-')){const st=c.slice(4),n=st==='flop'?3:1;events.push({t:eT,type:'street',st,cards:Array(n).fill('??')});renderCards();renderEv();toast(eT.toFixed(1)+'秒に'+STN[st]+'を追加しました')}
+ else if(c.startsWith('clr-')){delete setup.oh[c.slice(4)];renderCards();saveTake()}
+ else openPicker(2,nameOf(c)+'のハンド',cards=>{if(cards){setup.oh=setup.oh||{};setup.oh[c]=cards;renderCards();saveTake()}},(setup.oh||{})[c]||[])};
 
 /* カード選択 */
 let pk={n:0,sel:[],suit:'s',cb:null,hole:false};
-function openPicker(n,title,cb,hole=false){pk={n,sel:[],suit:'s',cb,hole};$('#pkTitle').textContent=title+'（'+n+'枚）';renderPicker();$('#picker').classList.add('on')}
-function renderPicker(){const u=used();if(pk.hole==='v')(setup.vhole||[]).forEach(c=>u.delete(c));else if(pk.hole)setup.hole.forEach(c=>u.delete(c));
+function openPicker(n,title,cb,own=[],later=false){pk={n,sel:[],suit:'s',cb,own:(own||[]).filter(known)};$('#pkTitle').textContent=title+'（'+n+'枚）';$('#pkLater').style.display=later?'':'none';renderPicker();$('#picker').classList.add('on')}
+function renderPicker(){const u=used();pk.own.forEach(c=>u.delete(c));
  $('#pkSel').innerHTML=pk.sel.map(miniCard).join('')+Array(pk.n-pk.sel.length).fill('<span class="mc empty"></span>').join('');
  $('#pkSuits').innerHTML=SUITS.map(s=>`<button data-s="${s}" class="${s===pk.suit?'on':''}" aria-label="${s}"><svg width="26" height="26" viewBox="-10 -10 20 20">${suitSvg(s,SUITCOL(theme,s)==='#e6e6ff'?'#111':SUITCOL(theme,s))}</svg></button>`).join('');
  $('#pkRanks').innerHTML=RANKS.map(r=>{const cd=r+pk.suit;return `<button data-r="${r}" ${u.has(cd)||pk.sel.includes(cd)?'disabled':''}>${rkTxt(r)}</button>`}).join('');
@@ -618,6 +644,7 @@ $('#pkSuits').onclick=e=>{const b=e.target.closest('button');if(b){pk.suit=b.dat
 $('#pkRanks').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(pk.sel.length>=pk.n)pk.sel.shift();pk.sel.push(b.dataset.r+pk.suit);renderPicker()};
 $('#pkSel').onclick=()=>{pk.sel.pop();renderPicker()};
 $('#pkCancel').onclick=()=>$('#picker').classList.remove('on');
+$('#pkLater').onclick=()=>{$('#picker').classList.remove('on');pk.cb(null)};
 $('#pkOk').onclick=()=>{$('#picker').classList.remove('on');pk.cb(pk.sel)};
 
 /* サンプルハンド */
@@ -627,7 +654,7 @@ const SAMPLE=[[2,'act','hero','raise',600],[3.3,'act','villain','call'],[5,'stre
 const toEv=s=>s[1]==='reveal'?{t:s[0],type:'reveal'}:s[1]==='view'?{t:s[0],type:'view',view:s[2]}:s[1]==='street'?{t:s[0],type:'street',st:s[2],cards:s[3]}:s[1]==='res'?{t:s[0],type:'res',win:s[2]}:{t:s[0],type:'act',who:s[2],act:s[3],amount:s[4]||0};
 /* ---------- 編集 ---------- */
 const ecv=$('#ecv'),ecx=ecv.getContext('2d');let eVideo=null,eReady=false,ePlaying=false,eStart=0,eT=0;
-function prepEdit(){eReady=true;$('#editEmpty').style.display='none';$('#editBody').style.display='block';$('#hook2').value=setup.hook;
+function prepEdit(){eReady=true;renderCards();$('#takeInfo').textContent=`撮影 ${duration.toFixed(1)}秒・相手${(setup.opps||[]).length}人`;$('#editEmpty').style.display='none';$('#editBody').style.display='block';$('#hook2').value=setup.hook;
  if(eVideo){URL.revokeObjectURL(eVideo.src);eVideo=null}
  if(rawBlob){eVideo=document.createElement('video');eVideo.src=URL.createObjectURL(rawBlob);eVideo.muted=false;eVideo.playsInline=true;eVideo.preload='auto'}
  $('#scrub').max=duration.toFixed(1);eT=0;renderEv()}
@@ -640,8 +667,8 @@ function drawEdit(){const t=curT(),now=performance.now()/1000;
 $('#playBtn').onclick=()=>{if(ePlaying){ePlaying=false;if(eVideo)eVideo.pause();$('#playBtn').textContent='再生';return}
  if(eT>=duration-.05)eT=0;ePlaying=true;$('#playBtn').textContent='一時停止';if(eVideo){eVideo.currentTime=eT;eVideo.play().catch(()=>{})}else eStart=performance.now()-eT*1000};
 $('#scrub').oninput=e=>{eT=+e.target.value;if(eVideo)eVideo.currentTime=eT;if(ePlaying&&!eVideo)eStart=performance.now()-eT*1000};
-function evLabel(e){if(e.type==='reveal')return'自分のハンド公開（自動でアップ）';if(e.type==='view')return'視点：'+(VIEWS[e.view]||VIEWS.full).nm;if(e.type==='street')return({flop:'フロップ',turn:'ターン',river:'リバー'})[e.st]+'　'+e.cards.map(c=>rkTxt(c[0])+({s:'♤',h:'♡',d:'♢',c:'♧'})[c[1]]).join(' ');
- if(e.type==='res')return e.win?'結果：勝ち':'結果：負け';return(e.who==='hero'?'自分':'相手')+'　'+ACT[e.act]+(e.amount?'　'+fmt(e.amount):'')}
+function evLabel(e){if(e.type==='reveal')return'自分のハンド公開（自動でアップ）';if(e.type==='view')return'視点：'+(VIEWS[e.view]||VIEWS.full).nm;if(e.type==='street')return STN[e.st]+'　'+e.cards.map(c=>known(c)?rkTxt(c[0])+({s:'♤',h:'♡',d:'♢',c:'♧'})[c[1]]:'?').join(' ');
+ if(e.type==='res')return e.win?'結果：勝ち':'結果：負け';return(normWho(e.who)==='hero'?'自分':nameOf(e.who))+'　'+ACT[e.act]+(e.amount?'　'+fmt(e.amount):'')}
 function renderEv(){const s=[...events].sort((a,b)=>a.t-b.t);
  $('#evList').innerHTML=s.length?s.map(e=>`<div class="ev"><span class="tm">${e.t.toFixed(1)}秒</span><span>${evLabel(e)}</span><span class="ops"><button data-i="${events.indexOf(e)}" data-d="-0.5">-0.5</button><button data-i="${events.indexOf(e)}" data-d="0.5">+0.5</button><button data-i="${events.indexOf(e)}" data-d="x">削除</button></span></div>`).join(''):'<p class="hint">入力されたアクションはありません。</p>';
  $('#tl').innerHTML=s.map(e=>`<b class="${e.type==='street'?'s':e.type==='res'?'r':e.type==='view'||e.type==='reveal'?'v':''}" style="left:${e.t/Math.max(duration,.1)*100}%"></b>`).join('')+'<i class="ph"></i>'}
@@ -704,21 +731,22 @@ function eval7(cs){const rc=Array(15).fill(0),su={};for(const c of cs){const r=R
  if(g[0][0]===2)return sc(1,[g[0][1],...others([g[0][1]]).slice(0,3)]);
  return sc(0,g.map(e=>e[1]).slice(0,5))}
 const eqCache={};
-function equity(board){const vh=setup.vhole||[];if(vh.length<2||setup.hole.length<2)return null;
- const key=setup.hole.join()+vh.join()+board.join();if(eqCache[key])return eqCache[key];
- const usedC=new Set([...setup.hole,...vh,...board]),deck=[];for(const r of RANKS)for(const s of SUITS)if(!usedC.has(r+s))deck.push(r+s);
- let w=0,tie=0,n=0;const run=b=>{const a=eval7([...setup.hole,...b]),v=eval7([...vh,...b]);if(a>v)w++;else if(a===v)tie++;n++};
- const need=5-board.length;
+function oppHands(st){return(setup.opps||[]).map(o=>({id:o.id,name:o.name,h:(setup.oh||{})[o.id]||[]})).filter(x=>x.h.length===2&&x.h.every(known)&&!(st&&st.folded.has(x.id)))}
+function equity(board,st){const ops=oppHands(st);if(!ops.length||(setup.hole||[]).length<2||!setup.hole.every(known)||board.some(c=>!known(c)))return null;
+ const key=setup.hole.join()+ops.map(o=>o.h.join()).join('|')+board.join();if(eqCache[key])return eqCache[key];
+ const usedC=new Set([...setup.hole,...ops.flatMap(o=>o.h),...board]),deck=[];for(const r of RANKS)for(const s of SUITS)if(!usedC.has(r+s))deck.push(r+s);
+ let w=0,n=0;const run=b=>{const a=eval7([...setup.hole,...b]),vs=ops.map(o=>eval7([...o.h,...b])),mx=Math.max(a,...vs);if(a===mx)w+=1/(1+vs.filter(v=>v===mx).length);n++};
+ const need=5-board.length,lim=ops.length>2?600:1500;
  if(need===0)run(board);else if(need===1)deck.forEach(c=>run([...board,c]));
- else if(need===2){for(let i=0;i<deck.length;i++)for(let j=i+1;j<deck.length;j++)run([...board,deck[i],deck[j]])}
- else{let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let k=0;k<1500;k++){const p=[...deck];const b=[...board];for(let m=0;m<need;m++)b.push(p.splice(Math.floor(rnd()*p.length),1)[0]);run(b)}}
- const h=(w+tie/2)/n;return eqCache[key]={h,v:1-h}}
+ else if(need===2&&ops.length<=2){for(let i=0;i<deck.length;i++)for(let j=i+1;j<deck.length;j++)run([...board,deck[i],deck[j]])}
+ else{let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let k=0;k<lim;k++){const p=[...deck];const b=[...board];for(let m=0;m<need;m++)b.push(p.splice(Math.floor(rnd()*p.length),1)[0]);run(b)}}
+ const h=w/n;return eqCache[key]={h,v:1-h,multi:ops.length>1,name:ops.length===1?ops[0].name:'相手'+ops.length+'人'}}
 
 /* ---------- ショート動画6タイプ ---------- */
 const S=(d,t0,rate,fx={})=>({d:Math.max(.1,d),t0,rate,fx});
 function keyT(evs,dur){const ev=[...evs].sort((a,b)=>a.t-b.t);const f=n=>{const e=ev.find(e=>e.type==='street'&&e.st===n);return e?e.t:null};
  const res=ev.find(e=>e.type==='res'),D=res?Math.min(Math.max(dur,res.t+1.5),res.t+7):dur,tF=f('flop'),tT=f('turn'),tR=f('river');let dec=null;
- for(const e of ev){if(tR!=null&&e.t>=tR)break;if(e.type==='act'&&e.who==='villain'&&['bet','raise','allin'].includes(e.act))dec=e.t}
+ for(const e of ev){if(tR!=null&&e.t>=tR)break;if(e.type==='act'&&normWho(e.who)!=='hero'&&['bet','raise','allin'].includes(e.act))dec=e.t}
  return{D,tF:tF??D*.25,tT:tT??D*.5,tR:tR??D*.8,tRes:res?res.t:D-1,tDec:dec??(tT??D*.5)}}
 const FMTS=[
  {id:'full',nm:'実況フル型',aim:'ハンド全体を1本で見せる基本の型。アカウントの軸になる',
@@ -744,13 +772,16 @@ function splitBg(c,t,video){
  const g2=c.createRadialGradient(W/2,H*.75,30,W/2,H*.75,H*.5);g2.addColorStop(0,theme.felt[0]);g2.addColorStop(1,theme.felt[1]);c.fillStyle=g2;c.fillRect(0,H/2,W,H/2);
  c.fillStyle='#21e6ff';c.shadowColor='#21e6ff';c.shadowBlur=14;c.fillRect(0,H/2-2,W,4);c.shadowBlur=0}
 function neonText(c,s,y,size,col='#fff',glow='#ff2fa8'){const lines=wrapTxt(c,s,W-70,size,theme.font);lines.forEach((ln,i)=>{c.shadowColor=glow;c.shadowBlur=18;txt(c,ln,W/2,y+i*(size+10),size,col,'center',800);c.shadowBlur=0})}
-function drawVillain(c,st,eq){const vh=setup.vhole||[];if(vh.length<2)return;
+function drawVillain(c,st,eq){const ops=oppHands(null);if(!ops.length)return;const show=ops.slice(0,3),bw=(W-48)/show.length;
  rr(c,24,40,W-48,96,16);c.fillStyle=theme.panelBg;c.fill();c.strokeStyle='#ff2fa8';c.lineWidth=2;c.shadowColor='#ff2fa8';c.shadowBlur=14;c.stroke();c.shadowBlur=0;
- txt(c,setup.vname||'VILLAIN',48,72,22,'rgba(255,255,255,.85)','left',700);txt(c,'HAND',48,104,16,'rgba(255,255,255,.5)','left',700);
- vh.forEach((cd,i)=>cardDraw(c,cd,W-170+i*62,50,56,78,theme,1));
- if(eq){const e=equity(st.board.map(b=>b.cd)),y=150;if(!e)return;const hw=Math.max(.02,Math.min(.98,e.h));
+ show.forEach((o,i)=>{const x=24+i*bw,f=st.folded.has(o.id);c.globalAlpha=f?.4:1;
+  if(show.length===1){txt(c,o.name,48,72,22,'rgba(255,255,255,.85)','left',700);txt(c,'HAND',48,104,16,'rgba(255,255,255,.5)','left',700);o.h.forEach((cd,j)=>cardDraw(c,cd,W-170+j*62,50,56,78,theme,1))}
+  else{txt(c,o.name+(f?' (FOLD)':''),x+bw/2,58,15,'rgba(255,255,255,.85)','center',700);o.h.forEach((cd,j)=>cardDraw(c,cd,x+bw/2-44+j*46,72,42,58,theme,1))}
+  c.globalAlpha=1});
+ if(ops.length>3)txt(c,'+'+(ops.length-3),W-40,52,14,'#ff2fa8','right',800);
+ if(eq){const e=equity(st.board.map(b=>b.cd),st),y=150;if(!e)return;const hw=Math.max(.02,Math.min(.98,e.h));
   rr(c,24,y,W-48,34,17);c.fillStyle='#ff2fa8';c.fill();c.save();rr(c,24,y,W-48,34,17);c.clip();c.fillStyle='#21e6ff';c.fillRect(24,y,(W-48)*hw,34);c.restore();
-  txt(c,(setup.name||'YOU')+' '+Math.round(e.h*100)+'%',40,y+17,18,'#05040c','left',800);txt(c,Math.round(e.v*100)+'% '+(setup.vname||'VILLAIN'),W-40,y+17,18,'#05040c','right',800)}}
+  txt(c,(setup.name||'YOU')+' '+Math.round(e.h*100)+'%',40,y+17,18,'#05040c','left',800);txt(c,Math.round(e.v*100)+'% '+e.name,W-40,y+17,18,'#05040c','right',800)}}
 function renderF(c,b,tau,video){const m=mapF(b,tau),fx=m.fx,t=Math.min(Math.max(m.t,0),b.k.D),k=b.k;
  const saveEv=events;events=b.evs;const st=stateAt(b.evs,t);events=saveEv;
  c.save();
@@ -835,9 +866,15 @@ $('#expTypes').onchange=e=>{const id=e.target.dataset.et;if(!id)return;toggleSel
 const DB={open(){return new Promise((res,rej)=>{const r=indexedDB.open('handcut',1);r.onupgradeneeded=()=>r.result.createObjectStore('takes');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
  async put(v){const d=await this.open();return new Promise(res=>{const tx=d.transaction('takes','readwrite');tx.objectStore('takes').put(v,'last');tx.oncomplete=()=>res(true);tx.onerror=()=>res(false)})},
  async get(){const d=await this.open();return new Promise(res=>{const q=d.transaction('takes').objectStore('takes').get('last');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)})}};
+DB.del=async function(){const d=await this.open();return new Promise(res=>{const tx=d.transaction('takes','readwrite');tx.objectStore('takes').delete('last');tx.oncomplete=()=>res(true);tx.onerror=()=>res(false)})};
+$('#ngBtn').onclick=()=>$('#ngModal').classList.add('on');$('#ngCancel').onclick=()=>$('#ngModal').classList.remove('on');
+$('#ngOk').onclick=async()=>{$('#ngModal').classList.remove('on');ePlaying=false;if(eVideo){eVideo.pause();eVideo.removeAttribute('src');eVideo.load();eVideo=null}
+ Object.values(pvV).forEach(v=>{v.pause()});for(const k in pvV)delete pvV[k];rawBlob=null;events=[];duration=0;eReady=false;setup.hole=[];setup.oh={};
+ $('#editBody').style.display='none';$('#editEmpty').style.display='block';$('#expOut').innerHTML='';$('#expProg').textContent='';$('#resumeBar').style.display='none';
+ $$('.dkb.done').forEach(b=>b.classList.remove('done'));try{await DB.del()}catch(e){}go('rec');toast('撮影をNGとして削除しました')};
 function saveTake(){if(!rawBlob)return;DB.put({raw:rawBlob,events,setup,duration,date:Date.now()}).catch(()=>{})}
 DB.get().then(v=>{if(!v||!v.raw)return;const d=new Date(v.date);$('#resumeTxt').textContent=`前回の撮影（${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}・${Math.round(v.duration)}秒）`;$('#resumeBar').style.display='block';
- $('#resumeBtn').onclick=()=>{rawBlob=v.raw;events=v.events||[];setup=Object.assign(setup,v.setup||{});duration=v.duration||0;renderHole();prepEdit();go('edit');$('#resumeBar').style.display='none'}}).catch(()=>{});
+ $('#resumeBtn').onclick=()=>{rawBlob=v.raw;events=v.events||[];setup=Object.assign(setup,v.setup||{});if(setup.vhole&&setup.vhole.length&&!setup.oh)setup.oh={v1:setup.vhole};if(!setup.opps)setup.opps=[{id:'v1',name:setup.vname||'相手1'}];setup.oh=setup.oh||{};duration=v.duration||0;renderHole();prepEdit();go('edit');$('#resumeBar').style.display='none'}}).catch(()=>{});
 let exported=false;
 function renderPostVids(){const el=$('#postVids');if(!el)return;const ids=selF.length?selF:['full'];
  el.innerHTML=ids.map((id,i)=>`<div class="sl"><i>${i+1}</i><span>${FMTS.find(f=>f.id===id).nm}</span><select class="t" style="width:auto;padding:6px 8px">${['当日','翌日','2日後','3日後','4日後'].map((d,j)=>`<option ${j===i?'selected':''}>${d}</option>`).join('')}</select></div>`).join('')}
