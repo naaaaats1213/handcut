@@ -70,7 +70,7 @@ button{cursor:pointer}
 .themes button.on{background:var(--accent);color:#111;border-color:var(--accent);font-weight:700}
 </style>
 <header class="top">
-  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="2" width="13" height="17" rx="2.5" fill="var(--accent)"/><path d="M14.5 7.5c-1.8 1.6-3 2.7-3 4a1.6 1.6 0 0 0 3 .8 1.6 1.6 0 0 0 3-.8c0-1.3-1.2-2.4-3-4z" fill="#111"/></svg>HandCut<button class="hbtn" id="guideBtn" aria-label="使い方"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/></svg>使い方</button><small id="verTag" style="margin-left:8px">v1.7</small></div>
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="2" width="13" height="17" rx="2.5" fill="var(--accent)"/><path d="M14.5 7.5c-1.8 1.6-3 2.7-3 4a1.6 1.6 0 0 0 3 .8 1.6 1.6 0 0 0 3-.8c0-1.3-1.2-2.4-3-4z" fill="#111"/></svg>HandCut<button class="hbtn" id="guideBtn" aria-label="使い方"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/></svg>使い方</button><small id="verTag" style="margin-left:8px">v1.8</small></div>
   <div class="themes" id="themeBar" style="display:none"></div>
 </header>
 
@@ -122,6 +122,17 @@ body.recmode #recBtn{min-height:44px}
 .pb{display:inline-grid;place-items:center;min-width:22px;height:18px;border-radius:9px;font-size:10px;font-weight:900;margin-left:6px;padding:0 4px;vertical-align:middle;font-style:normal}
 .pb.d{background:#fff;color:#111}.pb.sb{background:#d8b45a;color:#111}.pb.bb{background:#ff2fa8;color:#fff}
 .who button .pb{margin-left:4px}
+.pc{background:#121222;border:1.5px solid #21e6ff;border-radius:16px;padding:8px;box-shadow:0 0 14px rgba(33,230,255,.15)}
+.pc-h{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:6px;align-items:center}
+.pc-nav{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);display:grid;place-items:center}
+.pc-n{text-align:center}.pc-name{font-size:19px;font-weight:900}.pc-sub{font-size:12px;color:var(--sub);margin-top:1px}
+.pc-a{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}.pc-a .dkb{min-height:56px;font-size:17px}
+.dkb.ai{background:#3a1030;border-color:#ff2fa8;color:#ff8fd0}.dkb.fd{background:#1a1a26;color:#9a9ac0}
+.pc-v{margin-top:6px}.pc-vl{font-size:12px;color:var(--sub);text-align:center}
+#pcAmt{width:100%;font-size:30px;font-weight:900;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:54px;color:var(--ink);margin-top:2px}
+.pc-q{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:6px}.pc-q button{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:12px;font-weight:700;padding:0}
+.pc-ok{display:grid;grid-template-columns:1fr 2fr;gap:6px;margin-top:6px}.pc-ok .dkb{min-height:52px}
+.who button{min-height:34px;padding:0 12px;font-size:13px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .big{width:100%;min-height:54px;font-size:16px}
@@ -144,6 +155,14 @@ input.t,select.t,textarea.t{width:100%;background:var(--bg);border:1px solid var
     <button class="btn pri big" id="camBtn" style="flex:1">カメラを起動</button>
     <button class="btn dan big" id="recBtn" style="flex:2;display:none"></button>
   </div>
+  <div class="card" id="handCard"><h3>このハンドの設定</h3>
+    <label class="f">① 自分の持っているチップ数</label><input class="t" id="pStack" type="number" inputmode="numeric" value="25000" style="font-size:22px;font-weight:800">
+    <label class="f" style="margin-top:12px">② ディーラーの選択（席をタップするとボタンがそこに移ります）</label>
+    <div id="seatTbl"></div>
+    <div id="seatList"></div>
+    <div class="row" style="margin-top:6px"><button class="btn sm" id="btnNext" style="flex:1">ボタンを次の席へ（次のハンド）</button></div>
+    <p class="hint" id="blindInfo"></p>
+  </div>
   <div class="row" id="flipRow" style="margin-top:8px">
     <button class="btn sm" id="flipBtn" style="flex:1" disabled>前後カメラ切替</button>
     <label class="btn sm" style="flex:1">動画ファイルで試す<input type="file" accept="video/*" id="bgFile" hidden></label>
@@ -159,8 +178,7 @@ input.t,select.t,textarea.t{width:100%;background:var(--bg);border:1px solid var
   <div class="dock" id="dock">
     <div class="dk4"><button class="dkb pri" id="revealBtn">ハンド公開</button><button class="dkb" data-st="flop">フロップ</button><button class="dkb" data-st="turn">ターン</button><button class="dkb" data-st="river">リバー</button></div>
     <div class="who" id="whoBar"></div>
-    <div class="amt"><input id="amt" type="number" inputmode="numeric" min="0" step="1" placeholder="金額"><button data-add="1" data-m="1">+1</button><button data-add="5" data-m="5">+5</button><button data-add="10" data-m="10">+10</button><button data-pp="0.5">1/2P</button><button data-pp="1">ポット</button><button data-add="0">クリア</button></div>
-    <div class="dk3"><button class="dkb" data-act="check">チェック</button><button class="dkb" data-act="call">コール</button><button class="dkb" data-act="bet">ベット</button><button class="dkb" data-act="raise">レイズ</button><button class="dkb" data-act="allin">オールイン</button><button class="dkb" data-act="fold">フォールド</button></div>
+    <div class="pc" id="pcard"></div>
     <div class="dk4"><button class="dkb win" data-res="win">勝ち</button><button class="dkb lose" data-res="lose">負け</button><button class="dkb" id="viewBtn">視点</button><button class="dkb" id="undoBtn">1つ戻す</button></div>
     <div class="vpop" id="vpop"><button data-view="full">全体</button><button data-view="hand">自分のハンド</button><button data-view="board">テーブル中央</button><button data-view="chips">自分のチップ</button><button data-view="opp">相手側</button></div>
   </div>
@@ -186,16 +204,10 @@ input.t,select.t,textarea.t{width:100%;background:var(--bg);border:1px solid var
       <div style="flex:1"><p class="hint" style="margin:18px 0 0">金額ボタン（+の量）とポット計算の端数が、この単位に合わせて変わります。</p></div>
     </div>
     <div class="row" style="margin-top:8px">
-      <div style="flex:1"><label class="f">開始時のチップ数</label><input class="t" id="pStack" type="number" inputmode="numeric" value="25000"></div>
       <div style="flex:1"><label class="f">相手の人数</label><select class="t" id="oppN"><option value="1">1人</option><option value="2">2人</option><option value="3">3人</option><option value="4">4人</option><option value="5">5人</option><option value="6">6人</option><option value="7">7人</option><option value="8">8人</option><option value="9">9人</option><option value="10">10人</option></select></div>
     </div>
     <label class="f" style="margin-top:8px">相手の名前（動画に表示されます）</label>
     <div class="onames" id="oppNames"></div>
-    <label class="f" style="margin-top:12px">席の配置とディーラーボタン（席をタップするとボタンがそこに移ります）</label>
-    <div id="seatTbl"></div>
-    <div id="seatList"></div>
-    <div class="row" style="margin-top:6px"><button class="btn sm" id="btnNext" style="flex:1">ボタンを次の席へ（次のハンド）</button></div>
-    <p class="hint" id="blindInfo"></p>
     <label class="f" style="margin-top:8px">タイトルテロップ（冒頭のつかみ。撮影後に変更できます）</label>
     <input class="t" id="hook" value="">
   </div>
@@ -490,7 +502,7 @@ function drawBg(c,t,now,video,cam){
 }
 
 /* ---------- ハンドの状態をタイムラインから計算 ---------- */
-let setup={name:'HIRO',blind:'100/200',stack:25000,hole:['As','Ks'],opps:[{id:'v1',name:'相手1'}],oh:{v1:['2h','2d']},hook:''};
+let setup={name:'HIRO',blind:'100/200',stack:25000,hole:[],opps:[{id:'v1',name:'相手1'}],oh:{},hook:''};
 const normWho=w=>w==='villain'?'v1':w;
 function nameOf(id){id=normWho(id);if(id==='hero')return setup.name||'YOU';const o=(setup.opps||[]).find(o=>o.id===id);return o?o.name:'相手'}
 const known=c=>c&&c[0]!=='?';
@@ -508,7 +520,7 @@ function stateAt(evs,t){
    if(e.act==='check'||e.act==='fold')a=0;
    if(e.act==='fold')st.folded.add(id);
    if(id==='hero'){a=Math.min(a,st.stack);st.stack-=a}
-   st.ps[id]=cur+a;st.maxS=Math.max(st.maxS,st.ps[id]);st.pot+=a;st.act={who:id,act:e.act,amount:a,t:e.t}}
+   st.ps[id]=cur+a;st.maxS=Math.max(st.maxS,st.ps[id]);st.pot+=a;st.act={who:id,act:e.act,amount:a,to:st.ps[id],t:e.t}}
   else if(e.type==='res'){const won=st.pot;if(e.win)st.stack+=won;st.res={win:e.win,amount:won,t:e.t};st.pot=0}}
  return st}
 const bb=()=>{const p=String(setup.blind).split('/');return +p[1]||+p[0]||1};
@@ -568,7 +580,7 @@ function overlay(c,t,st,now,hook,o={}){
    txt(c,'NLH '+setup.blind,W/2,py-18,15,'rgba(255,255,255,.75)','center',700,t.font,6)}}
  // 直近のアクション
  if(st.act&&now-st.act.t<2.6&&!st.res){const a=st.act,k=ease((now-a.t)/.3),alpha=Math.min(1,(2.6-(now-a.t))/.4);
-  const who=nameOf(a.who)+(posLabel(a.who)?'（'+posLabel(a.who)+'）':'');const label=ACT[a.act]+(a.amount&&a.act!=='call'?'  '+money(a.amount):a.act==='call'&&a.amount?'  '+money(a.amount):'');
+  const who=nameOf(a.who)+(posLabel(a.who)?'（'+posLabel(a.who)+'）':'');const label=ACT[a.act]+(a.amount?'  '+money(['raise','allin'].includes(a.act)&&a.to?a.to:a.amount):'');
   const ay=o.real?480:L==='cast'?H-250:L==='mini'?by+ch+80:by-90;
   c.save();c.globalAlpha=alpha;c.translate(W/2,ay);c.scale(.6+.4*k,.6+.4*k);
   if(L==='pop'){c.rotate(-.06);const bw=W-90;c.beginPath();for(let i=0;i<28;i++){const an=i/28*Math.PI*2,r=i%2?1:1.18;c.lineTo(Math.cos(an)*bw/2*r*.62,Math.sin(an)*52*r)}c.closePath();c.fillStyle=a.act==='allin'?'#ff4d2e':'#ffd400';c.fill();c.lineWidth=5;c.strokeStyle='#111';c.stroke();
@@ -686,22 +698,17 @@ function seats(){const ids=['hero',...(setup.opps||[]).map(o=>o.id)];return setu
 const posLabel=id=>setup.seats?posTags(id,setup.seats,setup.btn).join('/'):'';
 function renderWho(){const el=$('#whoBar');if(!el)return;const st=stateAt(events,elapsed());
  el.innerHTML=seats().map(id=>`<button data-w="${id}" class="${id===who?'on':''} ${st.folded.has(id)?'fold':''}">${id==='hero'?'自分':nameOf(id).replace(/[&<>"']/g,'')}${setup.seats?posTags(id,setup.seats,setup.btn).map(t=>`<b class="pb ${t.toLowerCase()}">${t}</b>`).join(''):''}</button>`).join('');
- const on=el.querySelector('.on');if(on)on.scrollIntoView({inline:'nearest',block:'nearest'})}
-$('#whoBar').onclick=e=>{const b=e.target.closest('button');if(!b)return;who=b.dataset.w;renderWho()};
+ const on=el.querySelector('.on');if(on)on.scrollIntoView({inline:'nearest',block:'nearest'});renderCard()}
+$('#whoBar').onclick=e=>{const b=e.target.closest('button');if(!b)return;who=b.dataset.w;step='act';pend=null;renderWho()};
 function nextWho(){const st=stateAt(events,elapsed()),ss=seats();let i=ss.indexOf(who);for(let k=1;k<=ss.length;k++){const c=ss[(i+k)%ss.length];if(!st.folded.has(c)){who=c;break}}renderWho()}
 $('#viewBtn').onclick=()=>$('#vpop').classList.toggle('on');
-$$('[data-add]').forEach(b=>b.onclick=()=>{const v=+b.dataset.add;if(v&&$('#amt').value&&(+$('#amt').value)%unitV()!==0)$('#amt').value=Math.round(+$('#amt').value/unitV())*unitV();$('#amt').value=v?(+$('#amt').value||0)+v:''});
-$$('[data-pp]').forEach(b=>b.onclick=()=>{const st=stateAt(events,elapsed());const u=unitV();$('#amt').value=Math.max(u,Math.round(st.pot*b.dataset.pp/u)*u)});
 const unitV=()=>+(setup.unit||$('#pUnit').value)||1;
-function renderUnit(){const u=+$('#pUnit').value||1;$$('[data-m]').forEach(b=>{const v=u*+b.dataset.m;b.dataset.add=v;b.textContent='+'+fmt(v)});$('#amt').step=u}
+function renderUnit(){}
 $('#pUnit').onchange=()=>{renderUnit();readSetup()};
-$$('[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act,amount=+$('#amt').value||0;
- if((a==='bet'||a==='raise'||(a==='allin'&&who!=='hero'))&&!amount){toast('金額を入力してください');return}
- events.push({t:elapsed(),type:'act',who,act:a,amount});$('#amt').value='';toast((who==='hero'?'自分':nameOf(who))+'：'+b.textContent);nextWho()});
 $('#revealBtn').onclick=()=>{events.push({t:elapsed(),type:'reveal'});$('#revealBtn').classList.add('done');openPicker(2,'自分のハンド',cards=>{if(cards){setup.hole=cards;renderHole();toast(myMatch(cards)?'マイハンです':'ハンドを記録しました')}else toast('ハンドは撮影後に入力できます')},setup.hole,true)};
 $$('[data-view]').forEach(b=>b.onclick=()=>{events.push({t:elapsed(),type:'view',view:b.dataset.view});$('#vpop').classList.remove('on');toast('視点：'+b.textContent)});
 $$('[data-res]').forEach(b=>b.onclick=()=>{events.push({t:elapsed(),type:'res',win:b.dataset.res==='win'});endCountdown(8)});
-$('#undoBtn').onclick=()=>{const e=events.pop();if(e&&e.type==='act')who=normWho(e.who);if(e&&e.type==='street')$(`[data-st=${e.st}]`).classList.remove('done');if(e&&e.type==='reveal')$('#revealBtn').classList.remove('done');renderWho();toast(e?'直前の入力を取り消しました':'取り消す入力がありません')};
+$('#undoBtn').onclick=()=>{step='act';pend=null;const e=events.pop();if(e&&e.type==='act')who=normWho(e.who);if(e&&e.type==='street')$(`[data-st=${e.st}]`).classList.remove('done');if(e&&e.type==='reveal')$('#revealBtn').classList.remove('done');renderWho();toast(e?'直前の入力を取り消しました':'取り消す入力がありません')};
 /* マイハン */
 let myHand={r1:'Q',r2:'any',s:'any'};try{const v=JSON.parse(localStorage.getItem('hc_myhand'));if(v&&v.r1)myHand=v}catch(e){}
 function myLabel(){const f=x=>x==='any'?'Any':rkTxt(x);return f(myHand.r1)+'-'+f(myHand.r2)+(myHand.s==='s'?'s':myHand.s==='o'?'o':'')}
@@ -1007,11 +1014,41 @@ let tTimer;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add
 
 let saved='neon';
 applyTheme(THEMES.find(t=>t.id===saved)||THEMES[0]);renderHole();readSetup();setRecBtn();renderPlat();renderTags();renderPostVids();renderUnit();renderExpTypes();loop();
+/* ---------- プレイヤーカード（アクション → 金額 → 次の人） ---------- */
+var step='act',pend=null;
+function pcInfo(){const st=stateAt(events,elapsed()),id=who,put=st.ps[id]||0,toCall=Math.max(0,st.maxS-put);return{st,id,put,toCall}}
+function renderCard(){const el=$('#pcard');if(!el)return;const{st,id,put,toCall}=pcInfo(),u=unitV(),esc=x=>String(x).replace(/[&<>"']/g,'');
+ const tags=setup.seats?posTags(id,setup.seats,setup.btn).map(t=>`<b class="pb ${t.toLowerCase()}">${t}</b>`).join(''):'';
+ const info=id==='hero'?`残り ${fmt(st.stack)}`:'';
+ const head=`<div class="pc-h"><button class="pc-nav" data-nav="-1" aria-label="前の人"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="pc-n"><div class="pc-name">${id==='hero'?'自分':esc(nameOf(id))}${tags}</div><div class="pc-sub">${toCall?`コールまで ${fmt(toCall)}`:'チェックできます'}${put?`・出した額 ${fmt(put)}`:''}${info?'・'+info:''}　ポット ${fmt(st.pot)}</div></div>
+  <button class="pc-nav" data-nav="1" aria-label="次の人"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div>`;
+ if(step!=='val'||!pend){const A=toCall?[['call',`コール ${fmt(Math.min(toCall,id==='hero'?st.stack:toCall))}`],['raise','レイズ'],['allin','オールイン'],['fold','フォールド']]:[['check','チェック'],[st.maxS?'raise':'bet',st.maxS?'レイズ':'ベット'],['allin','オールイン'],['fold','フォールド']];
+  el.innerHTML=head+`<div class="pc-a">${A.map(([a,l])=>`<button class="dkb ${a==='allin'?'ai':a==='fold'?'fd':''}" data-a="${a}">${l}</button>`).join('')}</div>`}
+ else{const lab=pend.a==='bet'?'ベット額':pend.a==='raise'?'レイズ後の合計':'オールインの合計';
+  el.innerHTML=head+`<div class="pc-v"><div class="pc-vl">${lab}</div><input id="pcAmt" type="number" inputmode="numeric" min="0" step="${u}" value="${pend.v||''}" placeholder="0">
+   <div class="pc-q">${[1,5,10].map(m=>`<button data-q="${u*m}">+${fmt(u*m)}</button>`).join('')}<button data-pp="0.5">1/2P</button><button data-pp="1">ポット</button><button data-q="0">クリア</button></div>
+   <div class="pc-ok"><button class="dkb" data-back="1">戻る</button><button class="dkb pri" data-ok="1">決定して次の人へ</button></div></div>`}}
+function commitAct(a,total){const{st,id,put}=pcInfo();let amount=0;
+ if(a==='bet'||a==='raise'||(a==='allin'&&id!=='hero')){amount=Math.round(total)-put;if(!(amount>0)){toast('金額を入力してください');return false}}
+ events.push({t:pend?pend.t:elapsed(),type:'act',who:id,act:a,amount});toast((id==='hero'?'自分':nameOf(id))+'：'+({check:'チェック',call:'コール',bet:'ベット',raise:'レイズ',allin:'オールイン',fold:'フォールド'})[a]+(amount?' '+fmt(amount+put):''));
+ step='act';pend=null;nextWho();return true}
+$('#pcard').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.nav){const S=seats(),st=stateAt(events,elapsed());let i=S.indexOf(who);for(let k=1;k<=S.length;k++){const c=S[(i+(+b.dataset.nav)*k+S.length*k)%S.length];if(!st.folded.has(c)){who=c;break}}step='act';pend=null;renderWho();return}
+ if(b.dataset.a){const a=b.dataset.a,{st,id,put}=pcInfo();
+  if(a==='bet'||a==='raise'||(a==='allin'&&id!=='hero')){const u=unitV(),[,ba]=blindAmts();pend={a,t:elapsed(),v:a==='raise'?Math.max(st.maxS*2,ba*2):a==='bet'?Math.max(u,ba):''};step='val';renderCard();setTimeout(()=>{const i=$('#pcAmt');if(i){i.focus();i.select()}},50)}
+  else{pend={a,t:elapsed()};commitAct(a,0)}return}
+ const inp=$('#pcAmt');
+ if(b.dataset.q!=null){const v=+b.dataset.q;inp.value=v?(+inp.value||0)+v:'';pend.v=inp.value;return}
+ if(b.dataset.pp){const{st,toCall,put}=pcInfo(),u=unitV();const add=Math.round((st.pot+toCall)*(+b.dataset.pp)/u)*u;inp.value=put+toCall+Math.max(u,add);pend.v=inp.value;return}
+ if(b.dataset.back){step='act';pend=null;renderCard();return}
+ if(b.dataset.ok){commitAct(pend.a,+inp.value||0)}};
+
 /* ---------- 席の配置・ディーラーボタン・ブラインド ---------- */
-let seatCfg={order:[],btn:'hero'};try{const v=JSON.parse(localStorage.getItem('hc_seats'));if(v&&v.order)seatCfg=v}catch(e){}
+var seatCfg={order:[],btn:'hero'};try{const v=JSON.parse(localStorage.getItem('hc_seats'));if(v&&v.order)seatCfg=v}catch(e){}
 const saveSeats=()=>{try{localStorage.setItem('hc_seats',JSON.stringify(seatCfg))}catch(e){}};
 function cfgIds(){const n=+$('#oppN').value||1;return['hero',...Array.from({length:n},(_,i)=>'v'+(i+1))]}
-function normSeats(){const ids=cfgIds();seatCfg.order=seatCfg.order.filter(x=>ids.includes(x));ids.forEach(x=>{if(!seatCfg.order.includes(x))seatCfg.order.push(x)});if(!seatCfg.order.includes(seatCfg.btn))seatCfg.btn=seatCfg.order[0];return seatCfg.order}
+function normSeats(){seatCfg=seatCfg||{order:[],btn:'hero'};const ids=cfgIds();seatCfg.order=seatCfg.order.filter(x=>ids.includes(x));ids.forEach(x=>{if(!seatCfg.order.includes(x))seatCfg.order.push(x)});if(!seatCfg.order.includes(seatCfg.btn))seatCfg.btn=seatCfg.order[0];return seatCfg.order}
 function blindAmts(sb){const p=String((sb||setup).blind||'').split('/').map(x=>+x||0);return[p.length>1?p[0]:Math.round((p[0]||0)/2),p.length>1?p[1]:p[0]||0]}
 function posOf(S,btn){S=S||[];const n=S.length;let bi=S.indexOf(btn);if(bi<0)bi=0;if(n<2)return{btn:S[0],sb:S[0],bb:S[0]};
  return n===2?{btn:S[bi],sb:S[bi],bb:S[(bi+1)%2]}:{btn:S[bi],sb:S[(bi+1)%n],bb:S[(bi+2)%n]}}
@@ -1177,7 +1214,7 @@ const GUIDE=[
   art:()=>PH(`<rect width="124" height="200" rx="8" fill="#123b28"/><rect x="18" y="40" width="88" height="110" rx="8" fill="none" stroke="#ff2fa8" stroke-width="2" stroke-dasharray="6 4"/>
    ${MC(28,62,'Q','#ff3b5c',32)}${MC(64,66,'8','#e6e6ff',32)}<rect x="22" y="160" width="80" height="22" rx="11" fill="#141426" stroke="#ff2fa8"/><text x="62" y="174" text-anchor="middle" font-size="8" font-weight="800" fill="#ff2fa8">マイハン Q-Any</text>
    <text x="62" y="24" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">手札にアップ</text>`)},
- {t:'プレイしながら下のパネルで入力',d:'撮影中は操作ボタンが画面の下にまとまります。誰のアクションかを選び、金額を入れてベット・コールなどを押すだけ。押すと次の人に自動で切り替わります。フロップ・ターン・リバーもボタン1つです。',
+ {t:'プレイしながら下のパネルで入力',d:'撮影中は画面の下に、いま行動する人のカードが出ます。アクション（チェック・コール・ベット・レイズなど）を押し、金額が必要なときは金額を入れて「決定」。カードが次の人に自動で切り替わります。フロップ・ターン・リバーもボタン1つです。',
   art:()=>PH(`<rect width="124" height="72" rx="8" fill="#123b28"/>${MC(22,20,'A','#e6e6ff',16)}${MC(42,20,'7','#ff3b5c',16)}${MC(62,20,'2','#e6e6ff',16)}<rect x="34" y="50" width="56" height="14" rx="7" fill="#0b0b16" stroke="#21e6ff"/><text x="62" y="60" text-anchor="middle" font-size="7" font-weight="800" fill="#fff">BET 900</text>
    ${BTN(0,80,29,16,'ハンド公開','#21e6ff','#05040c',6)}${BTN(32,80,29,16,'フロップ','#1d1d30','#fff',6)}${BTN(64,80,29,16,'ターン','#1d1d30','#fff',6)}${BTN(96,80,28,16,'リバー','#1d1d30','#fff',6)}
    <rect x="0" y="102" width="24" height="13" rx="6.5" fill="#141426" stroke="#2a2a44"/><text x="12" y="111" text-anchor="middle" font-size="6" fill="#fff">自分</text><rect x="28" y="102" width="28" height="13" rx="6.5" fill="#21e6ff"/><text x="42" y="111" text-anchor="middle" font-size="6" font-weight="800" fill="#05040c">相手1</text><rect x="60" y="102" width="28" height="13" rx="6.5" fill="#141426" stroke="#2a2a44"/><text x="74" y="111" text-anchor="middle" font-size="6" fill="#fff">相手2</text>
